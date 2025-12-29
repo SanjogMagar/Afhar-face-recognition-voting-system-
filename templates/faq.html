@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - SecureVotePlus</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { 
+            --brand1: #f3f4f6; 
+            --brand2: #e5e7eb; 
+            --text: #1e293b; 
+            --muted: #64748b; 
+            --accent: #3b82f6;
+            --bg-gradient: linear-gradient(135deg, #f0f4ff 0%, #e0e7ff 100%);
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+            color: #1e293b;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Dark Responsive Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background: #000;
+            color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 20px;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-center {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .nav-center a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 400;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+        .nav-center a:hover, .nav-center a.active {
+            color: #a5b4fc;
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        .nav-right i {
+            font-size: 18px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        .nav-right i:hover {
+            color: #a5b4fc;
+        }
+
+        /* Mobile Menu Overlay */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100vh;
+            background: #000;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            padding: 40px;
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        .mobile-header {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 60px;
+        }
+        .close-icon {
+            font-size: 24px;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .mobile-links {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        .mobile-links a {
+            color: #64748b;
+            text-decoration: none;
+            font-size: 24px;
+            font-weight: 500;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .mobile-links a:hover, .mobile-links a.active {
+            color: #fff;
+        }
+        .mobile-links a.active::before {
+            content: '↗';
+            font-size: 20px;
+        }
+
+        .mobile-footer {
+            margin-top: auto;
+            display: flex;
+            gap: 30px;
+        }
+        .mobile-footer i {
+            font-size: 20px;
+            color: #fff;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 968px) {
+            .nav-center, .nav-right { display: none; }
+            .menu-toggle { display: block; }
+            .navbar { padding: 20px; }
+        }
+
+        /* Main Content Area */
+        .main-content {
+            flex: 1;
+            width: 100%;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        /* FAQ Container */
+        .faq-wrapper {
+            width: 100%;
+            max-width: 1000px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            border: 1px solid rgba(255,255,255,0.8);
+            position: relative;
+        }
+
+        .faq-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .faq-header h1 {
+            font-size: 36px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+        .faq-header p {
+            color: var(--muted);
+            font-size: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Layout for Categories and Accordion */
+        .faq-body {
+            display: flex;
+            gap: 40px;
+        }
+
+        /* Categories (Left Side) */
+        .faq-categories {
+            flex: 0 0 280px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .category-btn {
+            text-align: left;
+            padding: 16px 20px;
+            background: rgba(255,255,255,0.5);
+            border: 1px solid rgba(255,255,255,0.6);
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--muted);
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .category-btn:hover {
+            background: rgba(255,255,255,0.8);
+            color: var(--text);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .category-btn.active {
+            background: #fff;
+            color: #0f172a;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            border-color: #fff;
+        }
+        .category-btn .arrow {
+            font-size: 18px;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .category-btn.active .arrow {
+            opacity: 1;
+        }
+
+        /* Accordion (Right Side) */
+        .faq-accordion {
+            flex: 1;
+        }
+        
+        .accordion-group {
+            display: none;
+            flex-direction: column;
+            gap: 16px;
+            animation: fadeIn 0.4s ease;
+        }
+        .accordion-group.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .accordion-item {
+            background: rgba(255,255,255,0.6);
+            border: 1px solid rgba(255,255,255,0.5);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .accordion-item:hover {
+            background: rgba(255,255,255,0.9);
+        }
+        .accordion-header {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: #334155;
+            font-size: 16px;
+        }
+        .accordion-header .icon {
+            font-size: 24px;
+            font-weight: 300;
+            color: #94a3b8;
+            transition: transform 0.3s;
+        }
+        .accordion-item.open .accordion-header .icon {
+            transform: rotate(45deg);
+            color: #ef4444;
+        }
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            color: #64748b;
+            line-height: 1.6;
+            font-size: 15px;
+            padding: 0 20px;
+        }
+        .accordion-item.open .accordion-body {
+            padding-bottom: 20px;
+            transition: max-height 0.3s ease-in;
+        }
+
+        /* Decorative Elements */
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            z-index: -1;
+        }
+        .circle-1 { width: 300px; height: 300px; background: radial-gradient(circle, rgba(96,165,250,0.2) 0%, rgba(255,255,255,0) 70%); top: -50px; left: -50px; }
+        .circle-2 { width: 200px; height: 200px; background: radial-gradient(circle, rgba(244,114,182,0.15) 0%, rgba(255,255,255,0) 70%); bottom: 50px; right: -50px; }
+
+        @media (max-width: 768px) {
+            .faq-body { flex-direction: column; }
+            .faq-categories { flex: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    {% if session.get('user_email') %}
+    <nav class="navbar">
+        <div class="logo">
+            SecureVote
+        </div>
+        <div class="nav-center">
+            <a href="/">Home</a>
+            <a href="/about">About Us</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/election/create">Create Election</a>
+            <a href="/elections">Elections</a>
+            <a href="/mlas">Parties & MLA</a>
+            <a href="/vote">Vote</a>
+            <a href="/results">Results</a>
+            <a href="/party_results">Party Results</a>
+            <a href="/faq" class="active">FAQ</a>
+            <a href="/contact">Contact</a>
+            <a href="/profile">User Profile</a>
+        </div>
+        <div class="nav-right">
+            <i class="fab fa-instagram"></i>
+            <i class="fab fa-github"></i>
+            <i class="fas fa-globe"></i>
+            <i class="fab fa-linkedin"></i>
+        </div>
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+    {% endif %}
+
+    {% if session.get('user_email') %}
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-header">
+            <div class="close-icon" onclick="toggleMenu()">
+                <i class="fas fa-times"></i>
+            </div>
+        </div>
+        <div class="mobile-links">
+            <a href="/">Home</a>
+            <a href="/about">About Us</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/election/create">Create Election</a>
+            <a href="/elections">Elections</a>
+            <a href="/mlas">Parties & MLA</a>
+            <a href="/vote">Vote</a>
+            <a href="/results">Results</a>
+            <a href="/party_results">Party Results</a>
+            <a href="/faq" class="active">FAQ</a>
+            <a href="/contact">Contact</a>
+            <a href="/profile">User Profile</a>
+        </div>
+        <div class="mobile-footer">
+            <i class="fab fa-instagram"></i>
+            <i class="fab fa-github"></i>
+            <i class="fas fa-globe"></i>
+            <i class="fab fa-linkedin"></i>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="faq-wrapper">
+            <!-- Decorative Backgrounds -->
+            <div class="circle circle-1"></div>
+            <div class="circle circle-2"></div>
+
+            <div class="faq-header">
+                <h1>Frequently Asked Questions</h1>
+                <p>Our platform ensures secure and transparent elections using advanced digital image processing. Find answers to common questions about the Fake Voter Detection System below.</p>
+            </div>
+
+            <div class="faq-body">
+                <!-- Categories -->
+                <div class="faq-categories">
+                    <div class="category-btn active" onclick="showCategory('general', this)">
+                        General Questions <span class="arrow">›</span>
+                    </div>
+                    <div class="category-btn" onclick="showCategory('security', this)">
+                        Security & Privacy <span class="arrow">›</span>
+                    </div>
+                    <div class="category-btn" onclick="showCategory('voting', this)">
+                        Voting Process <span class="arrow">›</span>
+                    </div>
+                    <div class="category-btn" onclick="showCategory('troubleshooting', this)">
+                        Troubleshooting <span class="arrow">›</span>
+                    </div>
+                </div>
+
+                <!-- Accordion Groups -->
+                <div class="faq-accordion">
+                    
+                    <!-- General Questions -->
+                    <div id="general" class="accordion-group active">
+                        <div class="accordion-item open">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                What is the Fake Voter Detection System?
+                                <span class="icon">+</span>
+                            </div>
+                            <div class="accordion-body">
+                                This system is a secure electronic voting platform designed to prevent identity fraud. It uses digital image processing and face recognition technology to ensure that only registered and verified individuals can cast a vote.
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                How does face verification work?
+                                <span class="icon">+</span>
+                            </div>
+                            <div class="accordion-body">
+                                We use the Local Binary Patterns Histograms (LBPH) algorithm. The system captures your face via webcam and compares it against the face data stored during registration. If the match confidence is high, you are allowed to vote.
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                Who can use this platform?
+                                <span class="icon">+</span>
+                            </div>
+                            <div class="accordion-body">
+                                Any eligible voter with a valid Aadhaar number and a registered account can use this platform. Administrators also have access to manage elections and view results.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Security & Privacy -->
+                    <div id="security" class="accordion-group">
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                Is my vote anonymous?
+                                <span class="icon">+</span>
+                            </div>
+                            <div class="accordion-body">
+                                While this prototype links party choice with Aadhaar internally to prevent double voting, a production-grade version would anonymize the ballot after verification to ensure voter secrecy.
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                How is my personal data stored?
+                                <span class="icon">+</span>
+                            </div>
+                            <div class="accordion-body">
+                                Your personal details like Aadhaar and Name are stored in a secure MongoDB database. Face images are stored locally on the server for verification purposes. Passwords are hashed using strong encryption.
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                Can someone vote on my behalf?
+                                <span class="icon">+</span>
+                            </div>
+                            <div class="accordion-body">
+                                No. Since the system requires real-time face verification immediately before voting, it is extremely difficult for someone else to vote using your credentials.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Voting Process -->
+                    <div id="voting" class="accordion-group">
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                How do I cast a vote?
+                                <span class="icon">+</span>
+                            </div>
+                            <div class="accordion-body">
+                                1. Login to your account.<br>
+                                2. Navigate to the 'Vote' page.<br>
+                                3. Complete the Face Verification step.<br>
+                                4. Select your preferred candidate and submit.
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                Can I change my vote later?
+                                <span class="icon">+</span>
+                            </div>
+                            <div class="accordion-body">
+                                No, once a vote is cast and recorded in the system, it cannot be changed or deleted. This ensures the integrity of the election process.
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                What if I don't have a webcam?
+                                <span class="icon">+</span>
+                            </div>
+                            <div class="accordion-body">
+                                A webcam or camera-enabled device is mandatory for the face verification step. You cannot proceed to vote without passing the face check.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Troubleshooting -->
+                    <div id="troubleshooting" class="accordion-group">
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                Face verification is failing. What do I do?
+                                <span class="icon">+</span>
+                            </div>
+                            <div class="accordion-body">
+                                Ensure you are in a well-lit area and facing the camera directly. Remove accessories like sunglasses or masks. If the problem persists, contact support or try re-registering your face data.
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                I forgot my password.
+                                <span class="icon">+</span>
+                            </div>
+                            <div class="accordion-body">
+                                Use the 'Forgot Password' link on the login page. You will receive a reset link to your registered email address.
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                Who do I contact for support?
+                                <span class="icon">+</span>
+                            </div>
+                            <div class="accordion-body">
+                                You can reach out to our support team via the 'Contact Us' page. We typically respond within 24 hours.
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('active');
+        }
+
+        // Category Switching
+        function showCategory(id, btn) {
+            document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.accordion-group').forEach(g => g.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        // Accordion Functionality
+        function toggleAccordion(header) {
+            const item = header.parentElement;
+            const body = item.querySelector('.accordion-body');
+            const isOpen = item.classList.contains('open');
+
+            if (isOpen) {
+                item.classList.remove('open');
+                body.style.maxHeight = null;
+            } else {
+                item.classList.add('open');
+                body.style.maxHeight = body.scrollHeight + "px";
+            }
+        }
+
+        // Initialize first item height on load
+        window.addEventListener('load', () => {
+             const openItem = document.querySelector('.accordion-item.open .accordion-body');
+             if(openItem) {
+                 openItem.style.maxHeight = openItem.scrollHeight + "px";
+             }
+        });
+    </script>
+  <!-- Unified Black Footer -->
+  <style>
+    /* Footer CSS */
+    .footer-section {
+      background-color: #000;
+      color: #fff;
+      padding: 60px 0 30px;
+      font-family: 'Poppins', sans-serif;
+      margin-top: auto; /* Pushes footer to bottom if body is flex */
+      width: 100%;
+    }
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      justify-content: space-between;
+      margin-bottom: 40px;
+    }
+    .footer-col {
+      flex: 1;
+      min-width: 200px;
+    }
+    .footer-brand h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+      color: #fff;
+    }
+    .footer-brand p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #ccc;
+      max-width: 300px;
+    }
+    .footer-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: #fff;
+      position: relative;
+      padding-bottom: 10px;
+    }
+    .footer-title::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 50px;
+      height: 2px;
+      background-color: #3b82f6; /* Accent color */
+    }
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+    .footer-links a {
+      color: #ccc;
+      text-decoration: none;
+      transition: color 0.3s ease, padding-left 0.3s ease;
+      display: inline-block;
+    }
+    .footer-links a:hover {
+      color: #fff;
+      padding-left: 5px;
+    }
+    .footer-divider {
+      height: 1px;
+      background-color: #333;
+      margin-bottom: 30px;
+    }
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .social-icons {
+      display: flex;
+      gap: 15px;
+    }
+    .social-icon {
+      width: 40px;
+      height: 40px;
+      background-color: #222;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-decoration: none;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+    .social-icon:hover {
+      background-color: #3b82f6;
+      transform: translateY(-3px);
+    }
+    .copyright {
+      font-size: 14px;
+      color: #888;
+    }
+    @media (max-width: 768px) {
+      .footer-grid {
+        flex-direction: column;
+        gap: 30px;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+
+  <footer class="footer-section">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <!-- Brand Column -->
+        <div class="footer-col" style="flex: 1.5; min-width: 250px;">
+          <div class="footer-brand">
+            <h2>SECUREVOTE</h2>
+            <p>Empowering democracy with secure, transparent, and accessible online voting solutions. Your vote, your voice, securely counted.</p>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-col">
+          <h3 class="footer-title">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/about">About Us</a></li>
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/vote">Vote Now</a></li>
+          </ul>
+        </div>
+
+        <!-- Support -->
+        <div class="footer-col">
+          <h3 class="footer-title">Support</h3>
+          <ul class="footer-links">
+            <li><a href="/faq">FAQ</a></li>
+            <li><a href="/contact">Contact Us</a></li>
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+
+        <!-- Results -->
+        <div class="footer-col">
+          <h3 class="footer-title">Results</h3>
+          <ul class="footer-links">
+            <li><a href="/results">Live Results</a></li>
+            <li><a href="/party_results">Party Breakdown</a></li>
+            <li><a href="/admin">Admin Login</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-divider"></div>
+
+      <div class="footer-bottom">
+        <div class="social-icons">
+          <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+        </div>
+        <p class="copyright">&copy; 2024 SecureVotePlus. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

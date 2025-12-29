@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureVote - Registration</title>
+    <style>
+        /* Off-white background with gradient for more color */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #f9f9f9 0%, #e6f7ff 50%, #fffacd 100%); /* Off-white to light blue to light yellow */
+            color: #333;
+            display: flex;
+            height: 100vh;
+            overflow-x: hidden;
+        }
+        /* Sidebar navigation - always visible */
+        .sidebar {
+            width: 200px;
+            background:linear-gradient(180deg,#004080,#003366);
+            padding: 20px;
+            box-sizing: border-box;
+            position: fixed;
+            left: 0;
+            height: 100%;
+            overflow-y: auto;
+        }
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        .sidebar a:hover {
+            background-color: #ff6600; /* Orange */
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #004080; /* Blue */
+        }
+        .logo svg {
+            height: 60px;
+            margin-right: 10px;
+        }
+        .sidebar .logo{
+            text-align:center;
+            margin-bottom:25px;
+        }
+        .sidebar svg{
+            display:block;
+            margin:0 auto;
+        }
+
+        .active{
+            background-color: #ff6600;
+        }
+        .logo-text{
+            margin-top:8px;
+            font-weight:bold;
+            color:#ffcc00;
+            font-size: 16px;
+        }
+        /* Main content */
+        .main-content {
+            margin-left: 200px;
+            display: flex;
+            flex: 1;
+            width: 100%;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .registration-form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            max-width: 600px;
+            width: 100%;
+        }
+        .registration-form h1 {
+            text-align: center;
+            color: #004080; /* Blue */
+            margin-bottom: 20px;
+        }
+        .registration-form p {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+        /* Progress bar */
+        .progress-bar {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .progress-bar::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: #ccc;
+            z-index: 1;
+        }
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            height: 2px;
+            background-color: #00aa00; /* Green */
+            z-index: 2;
+            width: 0%;
+            transition: width 0.3s;
+        }
+        .step {
+            background-color: #ccc;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            position: relative;
+            z-index: 3;
+        }
+        .step.active {
+            background-color: #00aa00; /* Green */
+        }
+        .step.completed {
+            background-color: #00aa00; /* Green */
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #004080; /* Blue */
+        }
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        .consent {
+            margin-bottom: 20px;
+        }
+        .consent input {
+            margin-right: 10px;
+        }
+        .consent label {
+            font-size: 14px;
+        }
+        /* OTP and CAPTCHA sections */
+        .otp-section, .captcha-section {
+            margin-bottom: 20px;
+            display: none;
+        }
+        .otp-section input {
+            width: 60%;
+            margin-right: 10px;
+        }
+        .captcha-section img {
+            width: 100px;
+            height: 40px;
+            border: 1px solid #ccc;
+            margin-bottom: 10px;
+        }
+        /* Camera section */
+        .camera-section {
+            text-align: center;
+            margin-bottom: 20px;
+            display: none;
+        }
+        .camera-preview {
+            width: 100%;
+            max-width: 300px;
+            height: 200px;
+            border: 2px solid #004080; /* Blue */
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+        .captured-image {
+            display: none;
+            width: 100%;
+            max-width: 300px;
+            height: 200px;
+            border: 2px solid #00aa00; /* Green */
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+        .camera-buttons {
+            margin-bottom: 10px;
+        }
+        .camera-buttons button {
+            padding: 10px 20px;
+            margin: 0 5px;
+            background-color: #ff0000; /* Red */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .camera-buttons button:hover {
+            background-color: #cc0000; /* Darker red */
+        }
+        .instructions {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        .feedback {
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        .feedback.success {
+            color: #00aa00; /* Green */
+        }
+        .feedback.error {
+            color: #ff0000; /* Red */
+        }
+        .feedback.warning {
+            color: #ffcc00; /* Yellow */
+        }
+        /* Submit button */
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: #004080; /* Blue */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+            display: none;
+        }
+        .submit-btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        .submit-btn:hover:not(:disabled) {
+            background-color: #ff6600; /* Orange */
+        }
+        .next-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: #00aa00; /* Green */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        .next-btn:hover {
+            background-color: #008000; /* Darker green */
+        }
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .login-link a {
+            color: #00aa00; /* Green */
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .login-link a:hover {
+            color: #ffcc00; /* Yellow */
+        }
+        /* Success message */
+        .success-message {
+            display: none;
+            text-align: center;
+            color: #00aa00; /* Green */
+            font-size: 18px;
+            margin-top: 20px;
+        }
+        footer {
+            position: fixed;
+            bottom: 0;
+            left: 200px;
+            right: 0;
+            background-color: #004080;
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+    <div class="logo">
+        <svg viewBox="0 0 60 60">
+            <circle cx="30" cy="30" r="25" fill="#004080" stroke="#ff6600" stroke-width="3"/>
+            <polygon points="30,10 50,30 30,50 10,30" fill="#ff0000"/>
+            <circle cx="30" cy="30" r="10" fill="#ffcc00"/>
+            <rect x="25" y="25" width="10" height="10" fill="#00aa00"/>
+        </svg>
+        <div class="logo-text">SecureVote</div>
+    </div>
+
+    <a href="index.html">Home</a>
+    <a href="Copy of login.html">Login</a>
+    <a href="Copy of registration page.html" class="active">Register</a>
+    <a href="Copy of voter dashboard.html">Voter Dashboard</a>
+    <a href="Copy of face verification page.html">Face Verification</a>
+    <a href="Copy of vote page org.html">Vote</a>
+    <a href="Copy of result.html">Results</a>
+    <a href="Copy of admin.html">Admin</a>
+    </div>
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="registration-form">
+            <h1>Registration/Sign Up to SecureVote</h1>
+            <p>Create your account to participate in safe and verified digital voting.</p>
+
+            <!-- Progress Bar -->
+            <div class="progress-bar" id="progressBar">
+                <div class="step active" id="step1">1</div>
+                <div class="step" id="step2">2</div>
+                <div class="step" id="step3">3</div>
+                <div class="step" id="step4">4</div>
+            </div>
+
+            <!-- Form Fields - Linear Layout -->
+            <form id="regForm">
+                <!-- Step 1: Personal Details -->
+                <div id="step1Content">
+                    <div class="form-group">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text" id="fullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="aadhaar">Aadhaar Number / Voter ID *</label>
+                        <input type="text" id="aadhaar" placeholder="e.g., XXXX-XXXX-XXXX" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="dob">Date of Birth *</label>
+                        <input type="date" id="dob" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mobile">Mobile Number *</label>
+                        <input type="tel" id="mobile" placeholder="e.g., +91-XXXXXXXXXX" required>
+                    </div>
+                    <button type="button" class="next-btn" onclick="nextStep(1)">Next: Verify Mobile</button>
+                </div>
+
+                <!-- Step 2: OTP and CAPTCHA -->
+                <div id="step2Content" style="display:none;">
+                    <div class="otp-section">
+                        <label for="otp">Enter OTP sent to your mobile *</label>
+                        <input type="text" id="otp" placeholder="Enter 6-digit OTP" required>
+                        <button type="button" onclick="sendOTP()">Send OTP</button>
+                    </div>
+                    <div class="captcha-section">
+                        <label>CAPTCHA *</label>
+                        <img src="https://via.placeholder.com/100x40?text=CAPTCHA" alt="CAPTCHA">
+                        <input type="text" id="captcha" placeholder="Enter CAPTCHA text" required>
+                    </div>
+                    <button type="button" class="next-btn" onclick="nextStep(2)">Next: Face Capture</button>
+                </div>
+
+                <!-- Step 3: Face Capture and Final -->
+                <div id="step3Content" style="display:none;">
+                    <div class="form-group">
+                        <label for="username">Username *</label>
+                        <input type="text" id="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password *</label>
+                        <input type="password" id="password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password *</label>
+                        <input type="password" id="confirmPassword" required>
+                    </div>
+                    <div class="consent">
+                        <input type="checkbox" id="consent" required>
+                        <label for="consent">I agree to provide my facial data for authentication and confirm that this will be used only for voting security under project scope.</label>
+                    </div>
+                    <!-- Camera Section -->
+                    <div class="camera-section">
+                        <div class="instructions">
+                            Look straight and blink once for detection. Ensure good lighting and remove face mask.
+                        </div>
+                        <video id="cameraPreview" class="camera-preview" autoplay muted></video>
+                        <canvas id="capturedImage" class="captured-image"></canvas>
+                        <div class="camera-buttons">
+                            <button type="button" id="captureBtn" onclick="captureFace()">Capture Face</button>
+                            <button type="button" id="retakeBtn" onclick="retakeFace()" style="display:none;">Retake</button>
+                        </div>
+                        <div id="feedback" class="feedback"></div>
+                    </div>
+                    <button type="submit" class="submit-btn" id="submitBtn" disabled>Register Now</button>
+                </div>
+            </form>
+
+            <!-- Success Message -->
+            <div id="successMessage" class="success-message">
+                ⭐ Registration Successful!<br>
+                You may now <a href="Copy of login.html">Log In</a> to verify your identity and cast your vote.
+            </div>
+
+            <!-- Login Link -->
+            <div class="login-link">
+                <p>Already have an account? <a href="Copy of login.html">Login here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        Academic Project – SecureVote | © 2025
+    </footer>
+
+    <script>
+        // Progress bar update
+        function updateProgress(step) {
+            const steps = document.querySelectorAll('.step');
+            const progressBar = document.querySelector('.progress-bar::after');
+            steps.forEach((s, index) => {
+                if (index < step) {
+                    s.classList.add('completed');
+                    s.classList.remove('active');
+                } else if (index === step - 1) {
+                    s.classList.add('active');
+                } else {
+                    s.classList.remove('active', 'completed');
+                }
+            });
+            document.querySelector('.progress-bar').style.setProperty('--progress', `${(step / 3) * 100}%`);
+        }
+
+        // Next step
+        function nextStep(currentStep) {
+            if (currentStep === 1) {
+                // Validate step 1
+                const fullName = document.getElementById('fullName').value;
+                const aadhaar = document.getElementById('aadhaar').value;
+                const dob = document.getElementById('dob').value;
+                const mobile = document.getElementById('mobile').value;
+                if (!fullName || !aadhaar || !dob || !mobile) {
+                    alert('Please fill all required fields.');
+                    return;
+                }
+                document.getElementById('step1Content').style.display = 'none';
+                document.getElementById('step2Content').style.display = 'block';
+                updateProgress(2);
+            } else if (currentStep === 2) {
+                // Validate step 2
+                const otp = document.getElementById('otp').value;
+                const captcha = document.getElementById('captcha').value;
+                if (!otp || !captcha) {
+                    alert('Please complete OTP and CAPTCHA.');
+                    return;
+                }
+                document.getElementById('step2Content').style.display = 'none';
+                document.getElementById('step3Content').style.display = 'block';
+                document.querySelector('.camera-section').style.display = 'block';
+                updateProgress(3);
+            }
+        }
+
+        // Send OTP (simulate)
+        function sendOTP() {
+            alert('OTP sent to your mobile number.');
+        }
+
+        // Camera variables
+        const video = document.getElementById('cameraPreview');
+        const canvas = document.getElementById('capturedImage');
+        const captureBtn = document.getElementById('captureBtn');
+        const retakeBtn = document.getElementById('retakeBtn');
+        const feedback = document.getElementById('feedback');
+        let stream;
+
+        // Start camera
+        navigator.mediaDevices.getUserMedia({ video: true })
+            .then(function(mediaStream) {
+                stream = mediaStream;
+                video.srcObject = mediaStream;
+            })
+            .catch(function(err) {
+                console.log('Camera access denied: ' + err);
+                feedback.textContent = 'Camera access required for registration.';
+                feedback.className = 'feedback error';
+            });
+
+        // Capture face
+        function captureFace() {
+            const context = canvas.getContext('2d');
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            context.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+            // Simulate face detection
+            const imageData = context.getImageData(0, 0, canvas.width, canvas.height);
+            const hasFace = detectFace(imageData);
+
+            if (hasFace) {
+                feedback.textContent = 'Face detected successfully ✅';
+                feedback.className = 'feedback success';
+                video.style.display = 'none';
+                canvas.style.display = 'block';
+                captureBtn.style.display = 'none';
+                retakeBtn.style.display = 'inline-block';
+                validateForm();
+            } else {
+                feedback.textContent = 'No face detected ❌ please retry';
+                feedback.className = 'feedback error';
+            }
+        }
+
+        // Retake face
+        function retakeFace() {
+            video.style.display = 'block';
+            canvas.style.display = 'none';
+            captureBtn.style.display = 'inline-block';
+            retakeBtn.style.display = 'none';
+            feedback.textContent = '';
+            validateForm();
+        }
+
+        // Placeholder face detection
+        function detectFace(imageData) {
+            let totalBrightness = 0;
+            for (let i = 0; i < imageData.data.length; i += 4) {
+                totalBrightness += (imageData.data[i] + imageData.data[i+1] + imageData.data[i+2]) / 3;
+            }
+            const avgBrightness = totalBrightness / (imageData.data.length / 4);
+            return avgBrightness > 50;
+        }
+
+        // Form validation
+        const form = document

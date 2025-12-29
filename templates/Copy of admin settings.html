@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureVote - Admin Settings</title>
+    <style>
+        /* Dark blue gradient background like admin login */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+
+            background: linear-gradient(135deg, #004080 0%, #003366 50%, #002244 100%);
+            color: white;
+
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        /* Sidebar navigation - always visible, matching dark theme */
+        .sidebar {
+            width: 200px;
+            background: linear-gradient(180deg, #002244 0%, #003366 100%); /* Darker blue gradient */
+            color: white;
+            padding: 20px;
+            box-sizing: border-box;
+            position: fixed;
+            left: 0;
+            height: 100%;
+            overflow-y: auto;
+            z-index: 10;
+        }
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        .sidebar a:hover {
+            background-color: #ff6600; /* Orange */
+        }
+        .sidebar .active{
+            background-color: #ff6600;
+        }
+        .sidebar .logout {
+            margin-top: 20px;
+            border: 1px solid #062c94;
+            color: white;
+            text-align: center;
+            background-color:rgba(255, 255, 255, 0.1)
+        }
+        .sidebar .logout:hover {
+            background-color: #cc0000; /* Darker red */
+        }
+        /* Main content with semi-transparent background */
+        .main-content {
+            margin-left: 200px;      /* sidebar space */
+            padding: 30px;
+
+            min-height: calc(100vh - 60px); /* leaves space for footer */
+
+            box-sizing: border-box;
+        }
+        .page-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .page-header h1 {
+            color: #ffcc00; /* Yellow */
+        }
+        .page-header p {
+            color: #e6f7ff; /* Light blue */
+            font-size: 16px;
+        }
+        .settings-section {
+            background-color: rgba(255, 255, 255, 0.2); /* Semi-transparent */
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .settings-section h2 {
+            color: #ffcc00; /* Yellow */
+            margin-bottom: 15px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #e6f7ff; /* Light blue */
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 5px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        .form-group input::placeholder {
+            color: #e6f7ff;
+        }
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .checkbox-group input {
+            margin-right: 10px;
+        }
+        .save-btn {
+            padding: 10px 20px;
+            background-color: #00aa00; /* Green */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .save-btn:hover {
+            background-color: #008000; /* Darker green */
+        }
+        /* ===== AUDIT LOG ===== */
+        .log-item{
+            background:rgba(255,255,255,0.1);
+            padding:10px;
+            margin-bottom:8px;
+            border-radius:5px;
+            font-size:14px;
+        }
+
+        /* ===== LOGO ===== */
+        .logo{text-align:center;margin-bottom:20px;}
+        .logo-text{margin-top:8px;font-weight:bold;color:#ffcc00;font-size:14px;}
+        footer {
+            margin-left: 200px;
+            background-color: #002244;
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+    <div class="logo">
+        <svg width="60" height="60" viewBox="0 0 60 60">
+            <circle cx="30" cy="30" r="25" fill="#004080" stroke="#ff6600" stroke-width="3"/>
+            <polygon points="30,10 50,30 30,50 10,30" fill="#ff0000"/>
+            <circle cx="30" cy="30" r="10" fill="#ffcc00"/>
+            <rect x="25" y="25" width="10" height="10" fill="#00aa00"/>
+        </svg>
+        <div class="logo-text">SecureVote: Admin</div>
+    </div>
+        <a href="Copy of admin dasboard.html">Dashboard</a>
+        <a href="Copy of admin voter management page.html">Manage Votes</a>
+        <a href="Copy of admin election control.html">Election Control</a>
+        <a href="Copy of admin candidates.html">Candidate Management</a>
+        <a href="Copy of admin result.html">Reports / Results</a>
+        <a href="Copy of admin settings.html" class="active">Settings</a>
+        <a href="Copy of admin.html" class="logout">Logout</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="page-header">
+            <h1>🔒 Admin Settings</h1>
+            <p>Configure security, election, system, and privacy settings.</p>
+        </div>
+
+        <!-- Security Settings -->
+        <div class="settings-section">
+            <h2>Security Settings</h2>
+            <div class="form-group">
+                <label for="adminPassword">Change Admin Password</label>
+                <input type="password" id="adminPassword" placeholder="Enter new password">
+            </div>
+            <div class="checkbox-group">
+                <input type="checkbox" id="otpEnabled" checked>
+                <label for="otpEnabled">Enable OTP for Admin Login</label>
+            </div>
+            <div class="form-group">
+                <label for="maxAttempts">Maximum Login Attempts</label>
+                <select id="maxAttempts">
+                    <option value="3">3</option>
+                    <option value="5" selected>5</option>
+                    <option value="10">10</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="sessionTimeout">Session Timeout Duration (minutes)</label>
+                <input type="number" id="sessionTimeout" value="30" min="5" max="120">
+            </div>
+            <button class="save-btn" onclick="saveSecuritySettings()">Save Security Settings</button>
+        </div>
+
+        <!-- Election Configuration -->
+        <div class="settings-section">
+            <h2>Election Configuration</h2>
+            <div class="form-group">
+                <label for="defaultStatus">Default Election Status</label>
+                <select id="defaultStatus">
+                    <option value="draft" selected>Draft</option>
+                    <option value="active">Active</option>
+                    <option value="closed">Closed</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="votingStart">Voting Start Time</label>
+                <input type="datetime-local" id="votingStart">
+            </div>
+            <div class="form-group">
+                <label for="votingEnd">Voting End Time</label>
+                <input type="datetime-local" id="votingEnd">
+            </div>
+            <div class="checkbox-group">
+                <input type="checkbox" id="autoLockResults" checked>
+                <label for="autoLockResults">Auto-lock Results After Election Ends</label>
+            </div>
+            <button class="save-btn" onclick="saveElectionConfig()">Save Election Configuration</button>
+        </div>
+
+        <!-- System Controls -->
+        <div class="settings-section">
+            <h2>System Controls</h2>
+            <div class="checkbox-group">
+                <input type="checkbox" id="faceVerification" checked>
+                <label for="faceVerification">Enable Face Verification</label>
+            </div>
+            <div class="checkbox-group">
+                <input type="checkbox" id="livenessDetection" checked>
+                <label for="livenessDetection">Enable Liveness Detection</label>
+            </div>
+            <div class="form-group">
+                <label for="cameraTimeout">Camera Timeout Duration (seconds)</label>
+                <input type="number" id="cameraTimeout" value="30" min="10" max="120">
+            </div>
+            <div class="form-group">
+                <label for="retryLimits">Retry Limits for Face Verification</label>
+                <select id="retryLimits">
+                    <option value="3" selected>3</option>
+                    <option value="5">5</option>
+                    <option value="10">10</option>
+                </select>
+            </div>
+            <button class="save-btn" onclick="saveSystemControls()">Save System Controls</button>
+        </div>
+
+        <!-- Data & Privacy Controls -->
+        <div class="settings-section">
+            <h2>Data & Privacy Controls</h2>
+            <div class="form-group">
+                <label for="maskingLevel">Masking Level for IDs</label>
+                <select id="maskingLevel">
+                    <option value="partial" selected>Partial (****-****-XXXX)</option>
+                    <option value="full">Full (************)</option>
+                    <option value="none">None</option>
+                </select>
+            </div>
+            <div class="checkbox-group">
+                <input type="checkbox" id="autoLogout" checked>
+                <label for="autoLogout">Auto-logout After Voting</label>
+            </div>
+            <div class="form-group">
+                <label for="dataRetention">Data Retention Period (days)</label>
+                <input type="number" id="dataRetention" value="365" min="30" max="3650">
+            </div>
+            <button class="save-btn" onclick="saveDataPrivacy()">Save Data & Privacy Controls</button>
+        </div>
+    </div>
+
+    <footer>
+        <!-- &copy; 2023 SecureVote - Official Government Portal. All rights reserved. -->
+    </footer>
+
+    <script>
+        // Save functions (simulate saving)
+        function saveSecuritySettings() {
+            const password = document.getElementById('adminPassword').value;
+            const otp = document.getElementById('otpEnabled').checked;
+            const attempts = document.getElementById('maxAttempts').value;
+            const timeout = document.getElementById('sessionTimeout').value;
+            if (password && password.length < 8) return alert('Password must be at least 8 characters.');
+            alert('Security settings saved successfully.');
+            // In real app, send to server
+        }
+
+        function saveElectionConfig() {
+            const status = document.getElementById('defaultStatus').value;
+            const start = document.getElementById('votingStart').value;
+            const end = document.getElementById('votingEnd').value;
+            const autoLock = document.getElementById('autoLockResults').checked;
+            if (start && end && new Date(start) >= new Date(end)) return alert('Start time must be before end time.');
+            alert('Election configuration saved successfully.');
+            // In real app, send to server
+        }
+
+        function saveSystemControls() {
+            const face = document.getElementById('faceVerification').checked;
+            const liveness = document.getElementById('livenessDetection').checked;
+            const timeout = document.getElementById('cameraTimeout').value;
+            const retries = document.getElementById('retryLimits').value;
+            alert('System controls saved successfully.');
+            // In real app, send to server
+        }
+
+        function saveDataPrivacy() {
+            const masking = document.getElementById('maskingLevel').value;
+            const logout = document.getElementById('autoLogout').checked;
+            const retention = document.getElementById('dataRetention').value;
+            alert('Data & privacy controls saved successfully.');
+            // In real app, send to server
+        }
+    </script>
+</body>
+</html>

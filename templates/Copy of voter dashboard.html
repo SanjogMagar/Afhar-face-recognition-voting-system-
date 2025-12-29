@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SecureVote - Voter Dashboard</title>
+
+<style>
+/* SAME CSS AS YOUR CONFIRMATION PAGE */
+body{
+    font-family:'Arial',sans-serif;
+    margin:0;
+    padding:0;
+    background:linear-gradient(135deg,#f9f9f9 0%,#e6f7ff 50%,#fffacd 100%);
+    color:#333;
+    display:flex;
+    height:100vh;
+    overflow-x:hidden;
+}
+
+/* SIDEBAR */
+.sidebar{
+    width:200px;
+    background:linear-gradient(180deg,#004080,#003366);
+    color:white;
+    padding:20px;
+    box-sizing:border-box;
+    position:fixed;
+    height:100%;
+}
+
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:10px;
+    margin-bottom:10px;
+    border-radius:5px;
+}
+
+.sidebar a:hover,
+.sidebar .active{background:#ff6600;}
+
+.logo{
+    text-align:center;
+    margin-bottom:25px;
+}
+.logo svg{display:block;margin:0 auto;}
+.logo-text{
+    margin-top:8px;
+    font-weight:bold;
+    color:#ffcc00;
+    font-size:16px;
+}
+
+/* MAIN */
+.main-content{
+    margin-left:200px;
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.dashboard-box{
+    background:white;
+    padding:40px;
+    border-radius:10px;
+    box-shadow:0 0 15px rgba(0,0,0,0.1);
+    max-width:520px;
+    width:100%;
+}
+
+/* TEXT */
+h1{color:#004080;margin-bottom:10px;}
+.section{margin-bottom:25px;}
+
+.status{
+    font-size:20px;
+    font-weight:bold;
+    padding:10px;
+    border-radius:5px;
+    text-align:center;
+}
+
+.status.eligible{background:#e8fff0;color:#00aa00;}
+.status.voted{background:#ffecec;color:#ff0000;}
+.status.notstarted{background:#fffacd;color:#666;}
+.status.ended{background:#ddd;color:#444;}
+
+.instructions li{margin-bottom:8px;}
+
+.action-btn{
+    width:100%;
+    padding:15px;
+    font-size:16px;
+    border:none;
+    border-radius:5px;
+    background:#004080;
+    color:white;
+    cursor:pointer;
+}
+.action-btn:hover{background:#ff6600;}
+.action-btn:disabled{
+    background:#aaa;
+    cursor:not-allowed;
+}
+
+.logout-btn{
+    margin-top:10px;
+    background:#ff0000;
+}
+.logout-btn:hover{background:#cc0000;}
+
+footer{
+    position:fixed;
+    bottom:0;
+    left:200px;
+    right:0;
+    background:#004080;
+    color:white;
+    text-align:center;
+    padding:10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="logo">
+        <svg viewBox="0 0 60 60" width="60">
+            <circle cx="30" cy="30" r="25" fill="#004080" stroke="#ff6600" stroke-width="3"/>
+            <polygon points="30,10 50,30 30,50 10,30" fill="#ff0000"/>
+            <circle cx="30" cy="30" r="10" fill="#ffcc00"/>
+            <rect x="25" y="25" width="10" height="10" fill="#00aa00"/>
+        </svg>
+        <div class="logo-text">SecureVote</div>
+    </div>
+
+    <a href="index.html">Home</a>
+    <a href="Copy of login.html">Login</a>
+    <a href="Copy of registration page.html">Register</a>
+    <a href="Copy of voter dashboard.html" class="active">Voter Dashboard</a>
+    <a href="Copy of face verification page.html">Face Verification</a>
+    <a href="Copy of vote page org.html">Vote</a>
+    <a href="Copy of result.html">Results</a>
+    <a href="Copy of admin.html">Admin</a>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+<div class="dashboard-box">
+
+    <!-- 1. WELCOME -->
+    <div class="section">
+        <h1>Welcome, <span id="voterName">Voter</span></h1>
+        <p>ID: <b>****1234</b></p>
+    </div>
+
+    <!-- 2. STATUS -->
+    <div class="section">
+        <div id="statusBox" class="status eligible">
+            🟢 Eligible to Vote
+        </div>
+    </div>
+
+    <!-- 3. INSTRUCTIONS -->
+    <div class="section">
+        <ul class="instructions">
+            <li>You can vote only once.</li>
+            <li>Please verify your choice carefully.</li>
+            <li>Once submitted, your vote cannot be changed.</li>
+        </ul>
+    </div>
+
+    <!-- 4. ACTION -->
+    <div class="section" id="actionSection">
+        <button class="action-btn" onclick="goToVote()">Proceed to Vote</button>
+    </div>
+
+    <!-- 5. SECURITY -->
+    <div class="section">
+        <small>Session expires in <b id="timer">120</b> seconds</small>
+    </div>
+
+    <button class="action-btn logout-btn" onclick="logout()">Logout</button>
+
+</div>
+</div>
+
+<footer>
+Academic Project – SecureVote | © 2025
+</footer>
+
+<script>
+/* DEMO VARIABLES – REPLACE WITH BACKEND VALUES */
+const voterName = "Amit";
+const votingStatus = "eligible"; 
+// eligible | voted | notstarted | ended
+
+document.getElementById("voterName").textContent = voterName;
+
+const statusBox = document.getElementById("statusBox");
+const actionSection = document.getElementById("actionSection");
+
+if(votingStatus === "voted"){
+    statusBox.className="status voted";
+    statusBox.innerText="🔴 You have already voted";
+    actionSection.innerHTML="<p>You have already cast your vote.</p>";
+}
+else if(votingStatus === "notstarted"){
+    statusBox.className="status notstarted";
+    statusBox.innerText="⚪ Voting not started yet";
+    actionSection.innerHTML="";
+}
+else if(votingStatus === "ended"){
+    statusBox.className="status ended";
+    statusBox.innerText="⚫ Voting has ended";
+    actionSection.innerHTML="";
+}
+
+/* TIMER */
+let time=120;
+setInterval(()=>{
+    if(time>0){
+        time--;
+        document.getElementById("timer").innerText=time;
+    }
+},1000);
+
+function goToVote(){
+    window.location.href="Copy of face verification page.html";
+}
+
+function logout(){
+    alert("Logged out successfully");
+    window.location.href="Copy of login.html";
+}
+</script>
+
+</body>
+</html>

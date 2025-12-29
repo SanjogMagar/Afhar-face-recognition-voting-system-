@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureVote - Vote Confirmation</title>
+    <style>
+        /* Off-white background with gradient for more color */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #f9f9f9 0%, #e6f7ff 50%, #fffacd 100%); /* Off-white to light blue to light yellow */
+            color: #333;
+            display: flex;
+            height: 100vh;
+            overflow-x: hidden;
+        }
+        /* Sidebar navigation - always visible */
+        .sidebar {
+            width: 200px;
+            background:linear-gradient(180deg,#004080,#003366);
+            color: white;
+            padding: 20px;
+            box-sizing: border-box;
+            position: fixed;
+            left: 0;
+            height: 100%;
+            overflow-y: auto;
+            z-index: 10;
+        }
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        .sidebar a:hover {
+            background-color: #ff6600; /* Orange */
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #004080; /* Blue */
+        }
+        .logo svg {
+            height: 60px;
+            margin-right: 10px;
+        }
+        .sidebar .logo{
+            text-align:center;
+            margin-bottom:25px;
+        }
+        .sidebar svg{
+            display:block;
+            margin:0 auto;
+        }
+
+        .active{
+            background-color: #ff6600;
+        }
+        .logo-text{
+            margin-top:8px;
+            font-weight:bold;
+            color:#ffcc00;
+            font-size:16px;
+        }
+        /* Main content */
+        .main-content {
+            margin-left: 200px;
+            display: flex;
+            flex: 1;
+            width: 100%;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 1;
+        }
+        .confirmation-box {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+        .confirmation-box h1 {
+            color: #00aa00; /* Green */
+            margin-bottom: 20px;
+        }
+        .confirmation-box p {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #004080; /* Blue */
+        }
+        .confirmation-box .voted-for {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff6600; /* Orange */
+            margin-bottom: 20px;
+        }
+        .confirmation-box .details {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .back-btn {
+            padding: 15px 30px;
+            background-color: #004080; /* Blue */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        .back-btn:hover {
+            background-color: #ff6600; /* Orange */
+        }
+        footer {
+            position: fixed;
+            bottom: 0;
+            left: 200px;
+            right: 0;
+            background-color: #004080;
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+    <div class="logo">
+        <svg viewBox="0 0 60 60">
+            <circle cx="30" cy="30" r="25" fill="#004080" stroke="#ff6600" stroke-width="3"/>
+            <polygon points="30,10 50,30 30,50 10,30" fill="#ff0000"/>
+            <circle cx="30" cy="30" r="10" fill="#ffcc00"/>
+            <rect x="25" y="25" width="10" height="10" fill="#00aa00"/>
+        </svg>
+        <div class="logo-text">SecureVote</div>
+    </div>
+
+    <a href="index.html">Home</a>
+    <a href="Copy of login.html">Login</a>
+    <a href="Copy of registration page.html">Register</a>
+    <a href="Copy of voter dashboard.html">Voter Dashboard</a>
+    <a href="Copy of face verification page.html">Face Verification</a>
+    <a href="Copy of vote page org.html">Vote</a>
+    <a href="Copy of result.html" class="active">Results</a>
+    <a href="Copy of admin.html">Admin</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="confirmation-box">
+            <h1>Vote Confirmed!</h1>
+            <p>You have successfully voted.</p>
+            <div class="voted-for" id="votedCandidate">Loading...</div>
+            <div class="details">
+                Your vote has been recorded securely and anonymously. Thank you for participating in the democratic process.
+            </div>
+            <button class="back-btn" onclick="window.location.href='index.html'">Return to Home</button>
+        </div>
+    </div>
+
+    <footer>
+        Academic Project – SecureVote | © 2025
+    </footer>
+
+    <script>
+        // Get the voted candidate from URL parameter or localStorage
+        const urlParams = new URLSearchParams(window.location.search);
+        const candidate = urlParams.get('candidate') || localStorage.getItem('votedCandidate') || 'Unknown Candidate';
+        document.getElementById('votedCandidate').textContent = candidate;
+    </script>
+</body>
+</html>

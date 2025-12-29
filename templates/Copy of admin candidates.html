@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SecureVote - Admin Candidate Management</title>
+
+<style>
+/* ===== BASE ===== */
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    padding:0;
+    background: linear-gradient(135deg,#004080,#003366,#002244);
+    color:white;
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+    width:200px;
+    position:fixed;
+    top:0;
+    left:0;
+    height:100%;
+    padding:20px;
+    box-sizing:border-box;
+    background:linear-gradient(180deg,#002244,#003366);
+}
+.sidebar a{
+    display:block;
+    padding:10px;
+    margin-bottom:10px;
+    color:white;
+    text-decoration:none;
+    border-radius:5px;
+}
+.sidebar a:hover{ background:#ff6600; }
+.sidebar .active{ background:#ff6600; }
+.sidebar .logout{
+    margin-top:20px;
+    border:1px solid #062c94;
+    color:white;
+    text-align:center;
+    background-color:rgba(255,255,255,0.1);
+}
+.sidebar .logout:hover{ background:#cc0000; }
+
+/* ===== MAIN CONTENT ===== */
+.main-content{
+    margin-left:200px;
+    padding:30px;
+    box-sizing:border-box;
+}
+
+/* ===== HEADERS ===== */
+.page-header{text-align:center;margin-bottom:30px;}
+.page-header h1{color:#ffcc00;}
+
+/* ===== FORMS ===== */
+.card{
+    background:rgba(255,255,255,0.15);
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:30px;
+}
+.card h2{color:#ffcc00;}
+
+.form-group{margin-bottom:15px;}
+.form-group input{
+    width:100%;
+    padding:10px;
+    background:rgba(255,255,255,0.1);
+    border:1px solid rgba(255,255,255,0.3);
+    color:white;
+    border-radius:5px;
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+.add-btn{background:#00aa00;color:white;}
+.add-btn:hover{background:#008000;}
+
+/* ===== TABLE ===== */
+.table-box{
+    overflow-x:auto;
+    background:rgba(255,255,255,0.15);
+    border-radius:10px;
+    margin-bottom:30px;
+}
+table{width:100%;border-collapse:collapse;}
+th,td{padding:12px;border-bottom:1px solid rgba(255,255,255,0.3);}
+th{color:#ffcc00;}
+
+.symbol{width:40px;height:40px;border-radius:5px;}
+
+.status.active{background:#00aa00;padding:5px 10px;border-radius:5px;}
+.status.inactive{background:#ff0000;padding:5px 10px;border-radius:5px;}
+
+.action-btn{font-size:12px;margin-right:5px;}
+.toggle-btn{background:#004080;color:white;}
+.delete-btn{background:#ff0000;color:white;}
+
+/* ===== BALLOT PREVIEW ===== */
+.ballot-item{
+    display:flex;
+    align-items:center;
+    background:rgba(255,255,255,0.1);
+    padding:10px;
+    margin-bottom:10px;
+    border-radius:5px;
+}
+.ballot-item img{width:40px;height:40px;margin-right:10px;}
+
+/* ===== AUDIT LOG ===== */
+.log-item{
+    background:rgba(255,255,255,0.1);
+    padding:10px;
+    margin-bottom:8px;
+    border-radius:5px;
+    font-size:14px;
+}
+
+/* ===== LOGO ===== */
+.logo{text-align:center;margin-bottom:20px;}
+.logo-text{margin-top:8px;font-weight:bold;color:#ffcc00;font-size:14px;}
+
+.label{
+    color:#00be2f;
+    font-weight: bold ;
+}
+/* ===== FOOTER ===== */
+footer{
+    margin-left:200px;
+    background:#002244;
+    padding:10px;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <div class="logo">
+        <svg width="60" height="60" viewBox="0 0 60 60">
+            <circle cx="30" cy="30" r="25" fill="#004080" stroke="#ff6600" stroke-width="3"/>
+            <polygon points="30,10 50,30 30,50 10,30" fill="#ff0000"/>
+            <circle cx="30" cy="30" r="10" fill="#ffcc00"/>
+            <rect x="25" y="25" width="10" height="10" fill="#00aa00"/>
+        </svg>
+        <div class="logo-text">SecureVote: Admin</div>
+    </div>
+
+        <a href="Copy of admin dasboard.html">Dashboard</a>
+        <a href="Copy of admin voter management page.html">Manage Votes</a>
+        <a href="Copy of admin election control.html">Election Control</a>
+        <a href="Copy of admin candidates.html" class="active">Candidate Management</a>
+        <a href="Copy of admin result.html">Reports / Results</a>
+        <a href="Copy of admin settings.html">Settings</a>
+        <a href="Copy of admin.html" class="logout">Logout</a>
+</div>
+
+<div class="main-content">
+
+<div class="page-header">
+    <h1>Candidate Management</h1>
+    <p>Control ballot content securely</p>
+</div>
+
+<!-- Add Candidate -->
+<div class="card" id="addForm">
+    <h2>Add Candidate</h2>
+
+    <div class="form-group">
+        <label class="label">Name of Candidate :</label>
+        <input id="name" placeholder="Candidate Name">
+    </div>
+
+    <div class="form-group">
+        <label class="label">Name of Party : </label>
+        <input id="party" placeholder="Party Name">
+    </div>
+
+    <div class="form-group">
+        <label class="label">LOGO :</label>
+        <input type="file" id="partyLogo" accept="image/*">
+        <small style="color:#e6f7ff;">Max size: 50 KB</small>
+    </div>
+
+    <button class="add-btn" onclick="addCandidate()">Add</button>
+</div>
+
+<!-- Table -->
+<div class="table-box">
+<table>
+<thead>
+<tr>
+<th>Name</th><th>Party</th><th>Symbol</th><th>Status</th><th>Actions</th>
+</tr>
+</thead>
+<tbody id="candidateTable"></tbody>
+</table>
+</div>
+
+<!-- Ballot Preview -->
+<div class="card">
+    <h2>Ballot Preview</h2>
+    <div id="ballotPreview"></div>
+</div>
+
+<!-- Audit -->
+<div class="card">
+    <h2>Audit Logs</h2>
+    <div id="auditLogs"></div>
+</div>
+
+</div>
+
+<footer>
+<!-- © 2023 SecureVote – Admin Panel -->
+</footer>
+
+<script>
+let auditLogs=[];
+let candidates=[
+    {name:"John Doe",party:"Alliance",logo:"https://via.placeholder.com/40",status:"active"},
+    {name:"Jane Smith",party:"Union",logo:"https://via.placeholder.com/40",status:"active"}
+];
+
+function addCandidate(){
+    const n=name.value.trim();
+    const p=party.value.trim();
+    const file=document.getElementById("partyLogo").files[0];
+
+    if(!n||!p||!file) return alert("Fill all fields");
+
+    if(file.size>50*1024) return alert("Logo must be under 50 KB");
+
+    const img=URL.createObjectURL(file);
+    candidates.push({name:n,party:p,logo:img,status:"active"});
+
+    name.value=party.value="";
+    document.getElementById("partyLogo").value="";
+    render();
+    log("Added candidate: "+n);
+}
+
+function toggleStatus(i){
+    candidates[i].status=candidates[i].status==="active"?"inactive":"active";
+    render();
+    log("Status changed for "+candidates[i].name);
+}
+
+function deleteCandidate(i){
+    log("Deleted "+candidates[i].name);
+    candidates.splice(i,1);
+    render();
+}
+
+function render(){
+    const t=document.getElementById("candidateTable");
+    const b=document.getElementById("ballotPreview");
+    t.innerHTML=b.innerHTML="";
+    candidates.forEach((c,i)=>{
+        t.innerHTML+=`
+        <tr>
+            <td>${c.name}</td>
+            <td>${c.party}</td>
+            <td><img src="${c.logo}" class="symbol"></td>
+            <td><span class="status ${c.status}">${c.status}</span></td>
+            <td>
+                <button class="action-btn toggle-btn" onclick="toggleStatus(${i})">Toggle</button>
+                <button class="action-btn delete-btn" onclick="deleteCandidate(${i})">Delete</button>
+            </td>
+        </tr>`;
+        if(c.status==="active"){
+            b.innerHTML+=`
+            <div class="ballot-item">
+                <img src="${c.logo}">
+                <div>${c.name} (${c.party})</div>
+            </div>`;
+        }
+    });
+}
+
+function log(msg){
+    const time=new Date().toLocaleString();
+    auditLogs.unshift(`[${time}] ${msg}`);
+    document.getElementById("auditLogs").innerHTML=
+        auditLogs.slice(0,8).map(l=>`<div class="log-item">${l}</div>`).join("");
+}
+
+render();
+log("Page loaded");
+</script>
+
+</body>
+</html>

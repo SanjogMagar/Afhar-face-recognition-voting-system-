@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile - SecureVotePlus</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+            color: #1e293b;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+        .navbar { display:flex; justify-content:space-between; align-items:center; padding:20px 50px; background:#000; color:#fff; position:sticky; top:0; z-index:1000; }
+        .logo { font-weight:700; font-size:20px; letter-spacing:1px; }
+        .nav-center { display:flex; gap:20px; }
+        .nav-center a { color:#fff; text-decoration:none; font-size:14px; }
+        .container { max-width: 900px; margin: 40px auto; background:#fff; border-radius:20px; box-shadow:0 20px 40px rgba(0,0,0,0.08); padding: 30px; }
+        .header { display:flex; align-items:center; gap:20px; margin-bottom:20px; }
+        .avatar { width:96px; height:96px; border-radius:18px; object-fit:cover; border:1px solid #e2e8f0; }
+        .title { font-size:24px; font-weight:800; }
+        .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+        .card { background:#f8fafc; padding:16px; border-radius:12px; border:1px solid #e2e8f0; }
+        .label { font-weight:700; color:#64748b; margin-bottom:6px; }
+        .value { font-weight:600; color:#1f2937; }
+        .actions { display:flex; justify-content:flex-end; margin-top:20px; }
+        .logout { background:#ef4444; color:#fff; border:none; padding:10px 16px; border-radius:999px; font-weight:700; text-decoration:none; }
+        /* Footer */
+        .footer-section { background:#000; color:#fff; padding:60px 0 30px; margin-top:auto; width:100%; }
+        .footer-container { max-width:1200px; margin:0 auto; padding:0 20px; }
+        .footer-grid { display:flex; flex-wrap:wrap; justify-content:space-between; gap:40px; margin-bottom:40px; }
+        .footer-col { flex:1; min-width:150px; }
+        .footer-brand h2 { font-size:24px; font-weight:700; margin-bottom:10px; letter-spacing:1px; color:#fff; }
+        .footer-brand p { color:#94a3b8; font-size:14px; line-height:1.6; }
+        .footer-title { font-size:14px; font-weight:600; margin-bottom:20px; color:#fff; text-transform:uppercase; letter-spacing:1px; }
+        .footer-links { list-style:none; padding:0; margin:0; }
+        .footer-links li { margin-bottom:10px; }
+        .footer-links a { color:#94a3b8; text-decoration:none; font-size:14px; transition:color .3s; }
+        .footer-links a:hover { color:#fff; }
+        .footer-divider { border-top:1px solid #333; margin-bottom:30px; }
+        .footer-bottom { text-align:center; }
+        .social-icons { margin-bottom:20px; display:flex; justify-content:center; gap:15px; }
+        .social-icon { color:#fff; font-size:16px; text-decoration:none; border:1px solid #333; width:40px; height:40px; display:flex; align-items:center; justify-content:center; border-radius:50%; transition:all .3s; }
+        .social-icon:hover { background:#fff; color:#000; }
+        .copyright { color:#64748b; font-size:13px; }
+    </style>
+</head>
+<body>
+    {% if session.get('user_email') %}
+    <div class="navbar">
+        <div class="logo">SECUREVOTE</div>
+        <div class="nav-center">
+            <a href="/">Home</a>
+            <a href="/about">About Us</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/election/create">Create Election</a>
+            <a href="/elections">Elections</a>
+            <a href="/mlas">Parties & MLA</a>
+            <a href="/vote">Vote</a>
+            <a href="/results">Results</a>
+            <a href="/party_results">Party Results</a>
+            <a href="/faq">FAQ</a>
+            <a href="/contact">Contact</a>
+            <a href="/profile" style="color:#a5b4fc;">User Profile</a>
+        </div>
+    </div>
+    {% endif %}
+    <div class="container">
+        <div class="header">
+            {% if user.signup_image_path %}
+            <img class="avatar" src="/{{ user.signup_image_path }}" alt="Signup Image">
+            {% endif %}
+            <div>
+                <div class="title">{{ user.name }}</div>
+                <div style="color:#64748b;">Aadhaar: {{ user.aadhaar_masked }}</div>
+            </div>
+        </div>
+        <div class="grid">
+            <div class="card">
+                <div class="label">Mobile</div>
+                <div class="value">{{ user.mobile }}</div>
+            </div>
+            <div class="card">
+                <div class="label">Email</div>
+                <div class="value">{{ user.email or 'N/A' }}</div>
+            </div>
+            <div class="card" style="grid-column:1 / span 2;">
+                <div class="label">Address</div>
+                <div class="value">{{ user.address }}</div>
+            </div>
+        </div>
+        <div class="actions">
+            <a href="/logout" class="logout">Logout</a>
+        </div>
+    </div>
+    <footer class="footer-section">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-col" style="flex: 1.5; min-width: 250px;">
+                    <div class="footer-brand">
+                        <h2>SECUREVOTE</h2>
+                        <p>Empowering democracy with secure, transparent, and accessible online voting solutions. Your vote, your voice, securely counted.</p>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/about">About Us</a></li>
+                        <li><a href="/dashboard">Dashboard</a></li>
+                        <li><a href="/vote">Vote Now</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3 class="footer-title">Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="/faq">FAQ</a></li>
+                        <li><a href="/contact">Contact Us</a></li>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3 class="footer-title">Results</h3>
+                    <ul class="footer-links">
+                        <li><a href="/results">Live Results</a></li>
+                        <li><a href="/party_results">Party Breakdown</a></li>
+                        <li><a href="/admin">Admin Login</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-divider"></div>
+            <div class="footer-bottom">
+                <div class="social-icons">
+                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+                </div>
+                <p class="copyright">&copy; 2024 SecureVotePlus. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

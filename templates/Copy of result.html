@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureVote - Election Results</title>
+    <style>
+        /* Off-white background with gradient for more color */
+        body {
+        font-family: 'Arial', sans-serif;
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, #f9f9f9 0%, #e6f7ff 50%, #fffacd 100%);
+        color: #333;
+
+        display: flex;
+        flex-direction: column;   /* ✅ allow vertical flow */
+        min-height: 100vh;        /* ✅ footer stays at bottom */
+        overflow-x: hidden;
+    }
+
+        /* Sidebar navigation - always visible */
+        .sidebar {
+            width: 200px;
+            background:linear-gradient(180deg,#004080,#003366);
+            color: white;
+            color: white;
+            padding: 20px;
+            box-sizing: border-box;
+            position: fixed;
+            left: 0;
+            height: 100%;
+            overflow-y: auto;
+            z-index: 10;
+        }
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        .sidebar a:hover {
+            background-color: #ff6600; /* Orange */
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #004080; /* Blue */
+        }
+        .logo svg {
+            height: 60px;
+            margin-right: 10px;
+        }
+        .sidebar .logo{
+            text-align:center;
+            margin-bottom:25px;
+        }
+        .sidebar svg{
+            display:block;
+            margin:0 auto;
+        }
+
+        .active{
+            background-color: #ff6600;
+        }
+        .logo-text{
+            margin-top:8px;
+            font-weight:bold;
+            color:#ffcc00;
+            font-size:16px;
+        }
+        /* Main content */
+        .main-content {
+        margin-left: 200px;                 /* sidebar space */
+        width: calc(100% - 200px);          /* ✅ real center */
+        display: flex;
+        flex: 1;                            /* pushes footer down */
+        justify-content: center;
+        align-items: flex-start;            /* ✅ NO vertical overlap */
+        padding: 40px 20px;
+        }
+
+        .results-box {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            max-width: 700px;
+            width: 100%;
+            text-align: center;        
+        }
+
+        .results-box h1 {
+            color: #004080; /* Blue */
+            margin-bottom: 20px;
+        }
+        .winner-section {
+            margin-bottom: 30px;
+        }
+        .winner-section h2 {
+            color: #00aa00; /* Green */
+            margin-bottom: 10px;
+        }
+        .winner-card {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            border: 2px solid #00aa00; /* Green */
+            border-radius: 10px;
+            background-color: #f0fff0; /* Light green */
+            margin-bottom: 20px;
+        }
+        .winner-card img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-right: 20px;
+        }
+        .winner-info h3 {
+            margin: 0;
+            color: #004080; /* Blue */
+            font-size: 24px;
+        }
+        .winner-info p {
+            margin: 5px 0;
+            color: #666;
+        }
+        .all-results {
+            text-align: left;
+        }
+        .all-results h3 {
+            color: #004080; /* Blue */
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .candidate-result {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: #fffacd; /* Light yellow */
+        }
+        .candidate-result img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 15px;
+        }
+        .candidate-info {
+            flex: 1;
+        }
+        .candidate-info h4 {
+            margin: 0;
+            color: #004080; /* Blue */
+        }
+        .candidate-info p {
+            margin: 5px 0;
+            color: #666;
+        }
+        .votes {
+            font-weight: bold;
+            color: #ff6600; /* Orange */
+        }
+        .back-btn {
+            padding: 15px 30px;
+            background-color: #004080; /* Blue */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+            margin-top: 20px;
+        }
+        .back-btn:hover {
+            background-color: #ff6600; /* Orange */
+        }
+        footer {
+        margin-left: 200px;   /* align with main content */
+        background-color: #004080;
+        color: white;
+        text-align: center;
+        padding: 10px;
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+    <div class="logo">
+        <svg viewBox="0 0 60 60">
+            <circle cx="30" cy="30" r="25" fill="#004080" stroke="#ff6600" stroke-width="3"/>
+            <polygon points="30,10 50,30 30,50 10,30" fill="#ff0000"/>
+            <circle cx="30" cy="30" r="10" fill="#ffcc00"/>
+            <rect x="25" y="25" width="10" height="10" fill="#00aa00"/>
+        </svg>
+        <div class="logo-text">SecureVote</div>
+    </div>
+
+    <a href="index.html">Home</a>
+    <a href="Copy of login.html">Login</a>
+    <a href="Copy of registration page.html">Register</a>
+    <a href="Copy of voter dashboard.html">Voter Dashboard</a>
+    <a href="Copy of face verification page.html">Face Verification</a>
+    <a href="Copy of vote page org.html">Vote</a>
+    <a href="Copy of result.html" class="active">Results</a>
+    <a href="Copy of admin.html">Admin</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="results-box">
+            <h1>Election Results</h1>
+            <div class="winner-section">
+                <h2>🏆 Winning Candidate</h2>
+                <div class="winner-card">
+                    <img src="https://via.placeholder.com/80x80?text=Winner" alt="Winning Candidate">
+                    <div class="winner-info">
+                        <h3 id="winnerName">John Doe</h3>
+                        <p>Party: Democratic Alliance</p>
+                        <p>Votes: <span id="winnerVotes">1500</span></p>
+                    </div>
+                </div>
+            </div>
+            <div class="all-results">
+                <h3>All Candidates</h3>
+                <div class="candidate-result">
+                    <img src="https://via.placeholder.com/50x50?text=C1" alt="Candidate 1">
+                    <div class="candidate-info">
+                        <h4>John Doe</h4>
+                        <p>Party: Democratic Alliance</p>
+                    </div>
+                    <div class="votes">1500 votes</div>
+                </div>
+                <div class="candidate-result">
+                    <img src="https://via.placeholder.com/50x50?text=C2" alt="Candidate 2">
+                    <div class="candidate-info">
+                        <h4>Jane Smith</h4>
+                        <p>Party: Progressive Union</p>
+                    </div>
+                    <div class="votes">1200 votes</div>
+                </div>
+                <div class="candidate-result">
+                    <img src="https://via.placeholder.com/50x50?text=C3" alt="Candidate 3">
+                    <div class="candidate-info">
+                        <h4>Bob Johnson</h4>
+                        <p>Party: Independent</p>
+                    </div>
+                    <div class="votes">800 votes</div>
+                </div>
+                <!-- Add more candidates as needed -->
+            </div>
+            <button class="back-btn" onclick="window.location.href='index.html'">Return to Home</button>
+        </div>
+    </div>
+
+    <footer>
+         Academic Project – SecureVote | © 2025
+    </footer>
+
+    <script>
+        // Simulate fetching results (in real app, fetch from server)
+        // For demo, hardcoded; replace with API call
+        const results = [
+            { name: 'John Doe', party: 'Democratic Alliance', votes: 1500 },
+            { name: 'Jane Smith', party: 'Progressive Union', votes: 1200 },
+            { name: 'Bob Johnson', party: 'Independent', votes: 800 }
+        ];
+
+        // Find winner
+        const winner = results.reduce((prev, current) => (prev.votes > current.votes) ? prev : current);
+
+        // Update winner section
+        document.getElementById('winnerName').textContent = winner.name;
+        document.getElementById('winnerVotes').textContent = winner.votes;
+
+        // Update all results (if dynamic)
+        // For now, static; can loop to update if needed
+    </script>
+</body>
+</html>

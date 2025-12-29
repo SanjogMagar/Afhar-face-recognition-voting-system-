@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureVote - Admin Login</title>
+    <style>
+        /* Darker background for admin feel */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #004080 0%, #003366 50%, #002244 100%); /* Dark blue gradient */
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow-x: hidden;
+        }
+        .login-container {
+            background-color: rgba(255, 255, 255, 0.1); /* Semi-transparent white */
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+        .login-container h1 {
+            color: #ffcc00; /* Yellow */
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+        .login-container p {
+            color: #e6f7ff; /* Light blue */
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #ffcc00; /* Yellow */
+            font-weight: bold;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: #ff0000; /* Red */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        .login-btn:hover {
+            background-color: #cc0000; /* Darker red */
+        }
+        .forgot-link {
+            display: block;
+            margin-top: 15px;
+            color: #00aa00; /* Green */
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .forgot-link:hover {
+            color: #ffcc00; /* Yellow */
+        }
+        .back-link {
+            display: block;
+            margin-top: 20px;
+            color: #e6f7ff; /* Light blue */
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .back-link:hover {
+            color: #ffcc00; /* Yellow */
+        }
+        .warning {
+            color: #ff6600; /* Orange */
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: #002244; /* Dark blue */
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h1>🔒 Admin Login</h1>
+        <p>Access restricted to authorized administrators only.</p>
+        <div class="warning">
+            ⚠ Unauthorized access is prohibited and may result in legal action.
+        </div>
+        <form id="adminLoginForm">
+            <div class="form-group">
+                <label for="adminUsername">Admin Username</label>
+                <input type="text" id="adminUsername" required>
+            </div>
+            <div class="form-group">
+                <label for="adminPassword">Admin Password</label>
+                <input type="password" id="adminPassword" required>
+            </div>
+            <button type="submit" class="login-btn">Login as Admin</button>
+        </form>
+        <a href="#" class="forgot-link">Forgot Password?</a>
+        <a href="index.html" class="back-link">← Back to Main Site</a>
+    </div>
+
+    <footer>
+        <!-- &copy; 2023 SecureVote - Official Government Portal. All rights reserved. -->
+    </footer>
+
+    <script>
+        // Handle form submission (simulate login)
+        document.getElementById('adminLoginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('adminUsername').value;
+            const password = document.getElementById('adminPassword').value;
+
+            // Simulate authentication (in real app, send to server)
+            if (username === 'admin' && password === 'password') { // Demo credentials
+                alert('Login successful! Redirecting to admin dashboard.');
+                window.location.href = 'Copy of admin dasboard.html';
+            } else {
+                alert('Invalid credentials. Please try again.');
+            }
+        });
+    </script>
+</body>
+</html>

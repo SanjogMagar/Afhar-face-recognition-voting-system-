@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureVotePlus - Online Voting</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); /* Light gradient bg */
+            color: #1e293b;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Dark Responsive Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background: #000; /* Black background as per image */
+            color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 20px;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-center {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-center a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 400;
+            font-size: 14px;
+            transition: color 0.3s;
+            white-space: nowrap;
+        }
+        .nav-center a:hover {
+            color: #a5b4fc;
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        .nav-right i {
+            font-size: 18px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        .nav-right i:hover {
+            color: #a5b4fc;
+        }
+
+        /* Mobile Menu Overlay */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100vh;
+            background: #000;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            padding: 40px;
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        .mobile-header {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 60px;
+        }
+        .close-icon {
+            font-size: 24px;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .mobile-links {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        .mobile-links a {
+            color: #64748b;
+            text-decoration: none;
+            font-size: 24px;
+            font-weight: 500;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .mobile-links a:hover, .mobile-links a.active {
+            color: #fff;
+        }
+        .mobile-links a.active::before {
+            content: '↗';
+            font-size: 20px;
+        }
+
+        .mobile-footer {
+            margin-top: auto;
+            display: flex;
+            gap: 30px;
+        }
+        .mobile-footer i {
+            font-size: 20px;
+            color: #fff;
+        }
+
+        /* Hamburger for Mobile */
+        .menu-toggle {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Hero Section Adjustments */
+        .hero {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 50px;
+            max-width: 1300px;
+            margin: 0 auto;
+            width: 100%;
+            gap: 50px;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 500px;
+        }
+
+        .hero-title {
+            font-size: 72px;
+            font-weight: 700;
+            line-height: 1.1;
+            color: #1e293b;
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+        }
+
+        .hero-text {
+            color: #64748b;
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            max-width: 450px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: #000;
+            color: #fff;
+            padding: 16px 36px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+        .cta-btn:hover {
+            background: #333;
+            transform: translateY(-2px);
+        }
+
+        .hero-image {
+            flex: 1.2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 20px;
+        }
+        
+        .img-placeholder {
+            width: 100%;
+            height: 400px;
+            background: rgba(255,255,255,0.5);
+            border: 2px dashed #94a3b8;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #64748b;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media (max-width: 968px) {
+            .nav-center, .nav-right {
+                display: none;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .navbar {
+                padding: 20px;
+            }
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding: 40px 20px;
+                gap: 40px;
+            }
+            .hero-content {
+                max-width: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            .hero-title {
+                font-size: 48px;
+            }
+        }
+    </style>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Desktop Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            SecureVote
+        </div>
+        <div class="nav-center">
+            <a href="/" class="active">Home</a>
+            <a href="/about">About Us</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/election/create">Create Election</a>
+            <a href="/elections">Elections</a>
+            <a href="/mlas">Parties & MLA</a>
+            <a href="/vote">Vote</a>
+            <a href="/results">Results</a>
+            <a href="/party_results">Party Results</a>
+            <a href="/faq">FAQ</a>
+            <a href="/contact">Contact</a>
+            <a href="/profile">User Profile</a>
+        </div>
+        <div class="nav-right">
+            <i class="fab fa-instagram"></i>
+            <i class="fab fa-github"></i>
+            <i class="fas fa-globe"></i>
+            <i class="fab fa-linkedin"></i>
+        </div>
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-header">
+            <div class="close-icon" onclick="toggleMenu()">
+                <i class="fas fa-times"></i>
+            </div>
+        </div>
+        <div class="mobile-links">
+            <a href="/" class="active">Home</a>
+            <a href="/about">About Us</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/election/create">Create Election</a>
+            <a href="/elections">Elections</a>
+            <a href="/mlas">Parties & MLA</a>
+            <a href="/vote">Vote</a>
+            <a href="/results">Results</a>
+            <a href="/party_results">Party Results</a>
+            <a href="/faq">FAQ</a>
+            <a href="/contact">Contact</a>
+            <a href="/profile">User Profile</a>
+        </div>
+        <div class="mobile-footer">
+            <i class="fab fa-instagram"></i>
+            <i class="fab fa-github"></i>
+            <i class="fas fa-globe"></i>
+            <i class="fab fa-linkedin"></i>
+        </div>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('active');
+        }
+    </script>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Online Vote</h1>
+            <p class="hero-text">
+                Secure, transparent, and accessible voting for everyone. 
+                Experience the future of democracy with our face verification technology.
+            </p>
+            <a href="/face" class="cta-btn">Start Verification</a>
+        </div>
+        
+        <div class="hero-image">
+            <!-- 
+                USER INSTRUCTION: 
+                Please place your "second voting image" (people queuing) in the 
+                'static' folder and rename it to 'voting_queue.png'.
+                Then uncomment the line below and remove the placeholder div.
+            -->
+            <!-- <img src="{{ url_for('static', filename='voting_queue.png') }}" alt="Voting Queue"> -->
+            
+            <div class="img-placeholder">
+                <i class="fas fa-users"></i>
+                <h3>Voting Queue Image</h3>
+                <p>Please place your image in the <b>static</b> folder<br>and name it <b>voting_queue.png</b></p>
+                <p style="font-size: 12px; margin-top: 10px;">(Then update the HTML to use the img tag)</p>
+            </div>
+        </div>
+    </section>
+
+<!-- Footer -->
+<style>
+    .footer-section {
+        background-color: #000;
+        color: #fff;
+        padding: 60px 0 30px;
+        font-family: 'Poppins', sans-serif;
+        margin-top: auto;
+        width: 100%;
+    }
+    .footer-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+    .footer-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 40px;
+        margin-bottom: 40px;
+    }
+    .footer-col {
+        flex: 1;
+        min-width: 150px;
+    }
+    .footer-brand h2 {
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 10px;
+        letter-spacing: 1px;
+        color: #fff;
+    }
+    .footer-brand p {
+        color: #94a3b8;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+    .footer-title {
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 20px;
+        color: #fff;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    .footer-links {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    .footer-links li {
+        margin-bottom: 10px;
+    }
+    .footer-links a {
+        color: #94a3b8;
+        text-decoration: none;
+        font-size: 14px;
+        transition: color 0.3s;
+    }
+    .footer-links a:hover {
+        color: #fff;
+    }
+    .footer-divider {
+        border-top: 1px solid #333;
+        margin-bottom: 30px;
+    }
+    .footer-bottom {
+        text-align: center;
+    }
+    .social-icons {
+        margin-bottom: 20px;
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+    }
+    .social-icon {
+        color: #fff;
+        font-size: 16px;
+        text-decoration: none;
+        border: 1px solid #333;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        transition: all 0.3s;
+    }
+    .social-icon:hover {
+        background: #fff;
+        color: #000;
+    }
+    .copyright {
+        color: #64748b;
+        font-size: 13px;
+    }
+</style>
+<footer class="footer-section">
+    <div class="footer-container">
+        <div class="footer-grid">
+            <!-- Brand -->
+            <div class="footer-col" style="flex: 1.5; min-width: 250px;">
+                <div class="footer-brand">
+                    <h2>SECUREVOTE</h2>
+                    <p>Empowering democracy with secure, transparent, and accessible online voting solutions. Your vote, your voice, securely counted.</p>
+                </div>
+            </div>
+            
+            <!-- Links Column 1 -->
+            <div class="footer-col">
+                <h3 class="footer-title">Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/about">About Us</a></li>
+                    <li><a href="/dashboard">Dashboard</a></li>
+                    <li><a href="/vote">Vote Now</a></li>
+                </ul>
+            </div>
+
+            <!-- Links Column 2 -->
+            <div class="footer-col">
+                <h3 class="footer-title">Support</h3>
+                <ul class="footer-links">
+                    <li><a href="/faq">FAQ</a></li>
+                    <li><a href="/contact">Contact Us</a></li>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+
+            <!-- Links Column 3 -->
+            <div class="footer-col">
+                <h3 class="footer-title">Results</h3>
+                <ul class="footer-links">
+                    <li><a href="/results">Live Results</a></li>
+                    <li><a href="/party_results">Party Breakdown</a></li>
+                    <li><a href="/admin">Admin Login</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Divider -->
+        <div class="footer-divider"></div>
+
+        <!-- Bottom Section -->
+        <div class="footer-bottom">
+            <!-- Social Icons -->
+            <div class="social-icons">
+                <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+            </div>
+            <!-- Copyright -->
+            <p class="copyright">&copy; 2024 SecureVotePlus. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

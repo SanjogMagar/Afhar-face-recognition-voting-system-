@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create an Election</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --bg:#f8fafc; --text:#0f172a; --muted:#475569; --card:#ffffff; --border:#e2e8f0; --shadow:rgba(0,0,0,0.12); --accent:#22c55e; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+            color: #1e293b;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+        
+        /* Navbar Styles */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background: #000;
+            color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .nav-center {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-center a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 400;
+            font-size: 14px;
+            transition: color 0.3s;
+            white-space: nowrap;
+        }
+        .nav-center a:hover, .nav-center a.active {
+            color: #a5b4fc;
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        .nav-right i {
+            font-size: 18px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        .nav-right i:hover {
+            color: #a5b4fc;
+        }
+
+        /* Mobile Menu Overlay */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            padding: 40px;
+            transform: translateY(-100%);
+            transition: transform 0.4s ease-in-out;
+        }
+        .mobile-menu.active {
+            transform: translateY(0);
+        }
+
+        .mobile-header {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 50px;
+        }
+
+        .close-icon {
+            font-size: 24px;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .mobile-links {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        .mobile-links a {
+            color: #64748b;
+            text-decoration: none;
+            font-size: 24px;
+            font-weight: 500;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .mobile-links a:hover, .mobile-links a.active {
+            color: #fff;
+        }
+
+        .mobile-footer {
+            margin-top: auto;
+            display: flex;
+            gap: 30px;
+            font-size: 20px;
+        }
+        .mobile-footer i {
+            color: #fff;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 1200px) {
+            .nav-center, .nav-right {
+                display: none;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .navbar {
+                padding: 20px;
+            }
+        }
+
+        .wrap { max-width: 900px; margin: 0 auto; padding: 32px; }
+        .title { font-size: 36px; font-weight: 800; text-align: center; margin: 18px 0 24px; }
+        .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 10px 28px var(--shadow); padding: 18px; }
+        .field { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+        .label { font-weight: 700; color: var(--muted); }
+        .input, .select { width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: #fff; font-size: 15px; }
+        .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .btn { margin-top: 16px; width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--accent); color: #fff; font-weight: 800; cursor: pointer; }
+        .msg { margin-top: 12px; text-align: center; color: var(--muted); }
+    </style>
+    </head>
+<body>
+    <!-- Dark Responsive Navbar -->
+    {% if session.get('user_email') %}
+    <nav class="navbar">
+        <div class="logo">
+            SecureVote
+        </div>
+        <div class="nav-center">
+            <a href="/">Home</a>
+            <a href="/about">About Us</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/election/create" class="active">Create Election</a>
+            <a href="/elections">Elections</a>
+            <a href="/mlas">Parties & MLA</a>
+            <a href="/vote">Vote</a>
+            <a href="/results">Results</a>
+            <a href="/party_results">Party Results</a>
+            <a href="/faq">FAQ</a>
+            <a href="/contact">Contact</a>
+            <a href="/profile">User Profile</a>
+        </div>
+        <div class="nav-right">
+            <i class="fab fa-instagram"></i>
+            <i class="fab fa-github"></i>
+            <i class="fas fa-globe"></i>
+            <i class="fab fa-linkedin"></i>
+        </div>
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+    {% endif %}
+
+    <!-- Mobile Menu Overlay -->
+    {% if session.get('user_email') %}
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-header">
+            <div class="close-icon" onclick="toggleMenu()">
+                <i class="fas fa-times"></i>
+            </div>
+        </div>
+        <div class="mobile-links">
+            <a href="/">Home</a>
+            <a href="/about">About Us</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/election/create" class="active">Create Election</a>
+            <a href="/elections">Elections</a>
+            <a href="/mlas">Parties & MLA</a>
+            <a href="/vote">Vote</a>
+            <a href="/results">Results</a>
+            <a href="/party_results">Party Results</a>
+            <a href="/faq">FAQ</a>
+            <a href="/contact">Contact</a>
+            <a href="/profile">User Profile</a>
+        </div>
+        <div class="mobile-footer">
+            <i class="fab fa-instagram"></i>
+            <i class="fab fa-github"></i>
+            <i class="fas fa-globe"></i>
+            <i class="fab fa-linkedin"></i>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="wrap">
+        <div class="title">Create an Election</div>
+        <div class="card">
+            <div class="field">
+                <div class="label">Title</div>
+                <input class="input" id="title" placeholder="e.g. Homecoming Court, Board of Directors">
+            </div>
+            <div class="two">
+                <div class="field">
+                    <div class="label">Start Date</div>
+                    <input type="datetime-local" class="input" id="start_date">
+                </div>
+                <div class="field">
+                    <div class="label">End Date</div>
+                    <input type="datetime-local" class="input" id="end_date">
+                </div>
+            </div>
+            <div class="field">
+                <div class="label">Timezone</div>
+                <select class="select" id="timezone">
+                    <option value="Asia/Kolkata">(GMT+05:30) Asia/Kolkata</option>
+                    <option value="UTC">(GMT+00:00) UTC</option>
+                    <option value="Europe/London">(GMT+00:00) Europe/London</option>
+                    <option value="America/New_York">(GMT-05:00) America/New_York</option>
+                    <option value="Asia/Dubai">(GMT+04:00) Asia/Dubai</option>
+                </select>
+            </div>
+            <button class="btn" id="submitBtn">Continue</button>
+            <div class="msg" id="msg"></div>
+        </div>
+    </div>
+    <script>
+        async function createElection(payload) {
+            const form = new FormData();
+            Object.entries(payload).forEach(([k,v]) => form.append(k, v));
+            const res = await fetch('/api/election/create', { method: 'POST', body: form });
+            return res.json();
+        }
+
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('active');
+        }
+
+        document.getElementById('submitBtn').addEventListener('click', async () => {
+            const title = document.getElementById('title').value.trim();
+            const start_date = document.getElementById('start_date').value.trim();
+            const end_date = document.getElementById('end_date').value.trim();
+            const timezone = document.getElementById('timezone').value;
+            const msg = document.getElementById('msg');
+            msg.textContent = '';
+            if (!title || !start_date || !end_date || !timezone) {
+                msg.textContent = 'Please fill all fields.';
+                return;
+            }
+            try {
+                const data = await createElection({ title, start_date, end_date, timezone });
+                if (data.status === 'success') {
+                    msg.textContent = 'Saved. Redirecting…';
+                    setTimeout(() => window.location.href = data.redirect || '/dashboard', 600);
+                } else {
+                    msg.textContent = data.message || 'Error creating election.';
+                }
+            } catch (e) {
+                msg.textContent = 'Network error.';
+            }
+        });
+    </script>
+<!-- Footer -->
+<style>
+    .footer-section {
+        background-color: #000;
+        color: #fff;
+        padding: 60px 0 30px;
+        font-family: 'Poppins', sans-serif;
+        margin-top: auto;
+        width: 100%;
+    }
+    .footer-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+    .footer-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 40px;
+        margin-bottom: 40px;
+    }
+    .footer-col {
+        flex: 1;
+        min-width: 150px;
+    }
+    .footer-brand h2 {
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 10px;
+        letter-spacing: 1px;
+        color: #fff;
+    }
+    .footer-brand p {
+        color: #94a3b8;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+    .footer-title {
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 20px;
+        color: #fff;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    .footer-links {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    .footer-links li {
+        margin-bottom: 10px;
+    }
+    .footer-links a {
+        color: #94a3b8;
+        text-decoration: none;
+        font-size: 14px;
+        transition: color 0.3s;
+    }
+    .footer-links a:hover {
+        color: #fff;
+    }
+    .footer-divider {
+        border-top: 1px solid #333;
+        margin-bottom: 30px;
+    }
+    .footer-bottom {
+        text-align: center;
+    }
+    .social-icons {
+        margin-bottom: 20px;
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+    }
+    .social-icon {
+        color: #fff;
+        font-size: 16px;
+        text-decoration: none;
+        border: 1px solid #333;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        transition: all 0.3s;
+    }
+    .social-icon:hover {
+        background: #fff;
+        color: #000;
+    }
+    .copyright {
+        color: #64748b;
+        font-size: 13px;
+    }
+</style>
+<footer class="footer-section">
+    <div class="footer-container">
+        <div class="footer-grid">
+            <!-- Brand -->
+            <div class="footer-col" style="flex: 1.5; min-width: 250px;">
+                <div class="footer-brand">
+                    <h2>SECUREVOTE</h2>
+                    <p>Empowering democracy with secure, transparent, and accessible online voting solutions. Your vote, your voice, securely counted.</p>
+                </div>
+            </div>
+            
+            <!-- Links Column 1 -->
+            <div class="footer-col">
+                <h3 class="footer-title">Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/about">About Us</a></li>
+                    <li><a href="/dashboard">Dashboard</a></li>
+                    <li><a href="/vote">Vote Now</a></li>
+                </ul>
+            </div>
+
+            <!-- Links Column 2 -->
+            <div class="footer-col">
+                <h3 class="footer-title">Support</h3>
+                <ul class="footer-links">
+                    <li><a href="/faq">FAQ</a></li>
+                    <li><a href="/contact">Contact Us</a></li>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+
+            <!-- Links Column 3 -->
+            <div class="footer-col">
+                <h3 class="footer-title">Results</h3>
+                <ul class="footer-links">
+                    <li><a href="/results">Live Results</a></li>
+                    <li><a href="/party_results">Party Breakdown</a></li>
+                    <li><a href="/admin">Admin Login</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Divider -->
+        <div class="footer-divider"></div>
+
+        <!-- Bottom Section -->
+        <div class="footer-bottom">
+            <!-- Social Icons -->
+            <div class="social-icons">
+                <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+            </div>
+            <!-- Copyright -->
+            <p class="copyright">&copy; 2024 SecureVotePlus. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

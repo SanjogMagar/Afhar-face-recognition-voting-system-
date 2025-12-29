@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SecureVote - Home</title>
+
+<style>
+/* ===== BASE ===== */
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#f9f9f9,#e6f7ff,#fffacd);
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+    width:200px;
+    background:linear-gradient(180deg,#004080,#003366);
+    color:white;
+    padding:20px;
+    box-sizing:border-box;
+}
+.sidebar .logo{
+    text-align:center;
+    margin-bottom:20px;
+}
+.sidebar svg{height: 60px;
+            margin-right: 10px;}
+
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:10px;
+    border-radius:5px;
+    margin-bottom:10px;
+}
+.sidebar a:hover{background:#ff6600;}
+
+/* ===== MAIN ===== */
+.main{
+    flex:1;
+    display:grid;
+    grid-template-rows:auto 1fr auto;
+    padding:20px;
+    box-sizing:border-box;
+}
+
+/* ===== HERO ===== */
+.hero{
+    text-align:center;
+}
+.hero h1{color:#200161;margin:5px 0;
+    font-size: 40px;
+    /* background-color: #fffacd9f; */
+}
+.hero h2{margin:5px 0;font-size:18px;
+    /* background-color: #fffacd9f; */
+}
+.hero-box{
+    height:140px;
+    background:#e6f7ff;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+    margin:10px auto;
+    max-width:500px;
+    padding: 30px;
+}
+
+/* ===== BUTTONS ===== */
+.buttons button{
+    padding:12px 25px;
+    margin:5px;
+    border:none;
+    border-radius:5px;
+    font-size:15px;
+    cursor:pointer;
+}
+.login{background:#00aa00;color:white;}
+.register{background:#ff0000;color:white;}
+
+/* ===== INFO GRID ===== */
+.info{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+    max-width:1000px;
+    margin:auto;
+}
+.active{
+    background-color: #ff6600;
+}
+.logo-text{margin-top:8px;font-weight:bold;color:#ffcc00;font-size:16px;}
+.card{
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+.card h3{color:#004080;margin-top:0;}
+.card li{margin-bottom:6px;}
+
+/* ===== STATUS ===== */
+.status{
+    background:#fffacd;
+    text-align:center;
+    padding:10px;
+    border-radius:8px;
+    margin-top:10px;
+}
+
+/* ===== FOOTER ===== */
+footer {
+            position: fixed;
+            bottom: 0;
+            left: 200px;
+            right: 0;
+            background-color: #004080;
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="logo">
+        <svg viewBox="0 0 60 60">
+            <circle cx="30" cy="30" r="25" fill="#004080" stroke="#ff6600" stroke-width="3"/>
+            <polygon points="30,10 50,30 30,50 10,30" fill="#ff0000"/>
+            <circle cx="30" cy="30" r="10" fill="#ffcc00"/>
+            <rect x="25" y="25" width="10" height="10" fill="#00aa00"/>
+        </svg>
+        <div class="logo-text">SecureVote</div>
+    </div>
+
+    <a href="index.html" class="active">Home</a>
+    <a href="Copy of login.html">Login</a>
+    <a href="Copy of registration page.html">Register</a>
+    <a href="Copy of voter dashboard.html">Voter Dashboard</a>
+    <a href="Copy of face verification page.html">Face Verification</a>
+    <a href="Copy of vote page org.html">Vote</a>
+    <a href="Copy of result.html">Results</a>
+    <a href="Copy of admin.html">Admin</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+    <div class="hero">
+        <h1>SecureVote</h1>
+        <h2>Secure Online Voting with Face Verification</h2>
+
+        <div class="hero-box">
+            <img src="Copy of election.jpg" alt="vote" height="200px" width="auto">
+            
+        </div>
+        
+        <div class="buttons">
+            <button class="login" onclick="location.href='Copy of login.html'">Login</button>
+            <button class="register" onclick="location.href='Copy of registration page.html'">Register</button>
+        </div>
+    </div>
+
+    <div class="info">
+        <div class="card">
+            <h3>How it Works</h3>
+            <ul>
+                <li>Register & enroll face</li>
+                <li>Live face verification</li>
+                <li>Secure voting</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>Security Notice</h3>
+            <ul>
+                <li>Face + liveness detection</li>
+                <li>One person, one vote</li>
+                <li>Results hidden during voting</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="status">
+        <b>Election Status:</b> Not Started
+    </div>
+    <br>
+    <footer>
+        Academic Project – SecureVote | © 2025
+    </footer>
+
+</div>
+
+</body>
+</html>

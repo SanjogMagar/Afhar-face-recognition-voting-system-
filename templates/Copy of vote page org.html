@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureVote - Voting Portal</title>
+    <style>
+        /* Off-white background with gradient for more color */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #f9f9f9 0%, #e6f7ff 50%, #fffacd 100%); /* Off-white to light blue to light yellow */
+            color: #333;
+            display: flex;
+            height: 100vh;
+            overflow-x: hidden;
+        }
+        /* Sidebar navigation - always visible */
+        .sidebar {
+            width: 200px;
+            background:linear-gradient(180deg,#004080,#003366);
+            color: white;
+            padding: 20px;
+            box-sizing: border-box;
+            position: fixed;
+            left: 0;
+            height: 100%;
+            overflow-y: auto;
+            z-index: 10;
+        }
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        .sidebar a:hover {
+            background-color: #ff6600; /* Orange */
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #004080; /* Blue */
+        }
+        .logo svg {
+            height: 60px;
+            margin-right: 10px;
+        }
+        .sidebar .logo{
+            text-align:center;
+            margin-bottom:25px;
+        }
+        .sidebar svg{
+            display:block;
+            margin:0 auto;
+        }
+
+        .active{
+            background-color: #ff6600;
+        }
+        .logo-text{
+            margin-top:8px;
+            font-weight:bold;
+            color:#ffcc00;
+            font-size:16px;
+        }
+        /* Main content: two-column layout */
+        .main-content {
+            margin-left: 200px;
+            display: flex;
+            flex: 1;
+            width: 100%;
+        }
+        .camera-section {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            background-color: #e6f7ff; /* Light blue tint */
+        }
+        .camera-preview {
+            width: 100%;
+            max-width: 300px;
+            height: 200px;
+            border: 2px solid #004080; /* Blue */
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+        .instructions {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        .candidates-section {
+            flex: 1;
+            padding: 20px;
+            background-color: white;
+        }
+        .candidates-section h2 {
+            text-align: center;
+            color: #004080; /* Blue */
+            margin-bottom: 20px;
+        }
+        .candidate {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            background-color: #fffacd; /* Light yellow */
+        }
+        .candidate img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-right: 15px;
+        }
+        .candidate-info {
+            flex: 1;
+        }
+        .candidate-info h3 {
+            margin: 0;
+            color: #004080; /* Blue */
+        }
+        .candidate-info p {
+            margin: 5px 0;
+            color: #666;
+        }
+        .vote-btn {
+            padding: 10px 20px;
+            background-color: #00aa00; /* Green */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .vote-btn:hover {
+            background-color: #008000; /* Darker green */
+        }
+        .vote-btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        .confirmation {
+            display: none;
+            text-align: center;
+            color: #00aa00; /* Green */
+            font-size: 18px;
+            margin-top: 20px;
+        }
+        footer {
+            position: fixed;
+            bottom: 0;
+            left: 200px;
+            right: 0;
+            background-color: #004080;
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+    <div class="logo">
+        <svg viewBox="0 0 60 60">
+            <circle cx="30" cy="30" r="25" fill="#004080" stroke="#ff6600" stroke-width="3"/>
+            <polygon points="30,10 50,30 30,50 10,30" fill="#ff0000"/>
+            <circle cx="30" cy="30" r="10" fill="#ffcc00"/>
+            <rect x="25" y="25" width="10" height="10" fill="#00aa00"/>
+        </svg>
+        <div class="logo-text">SecureVote</div>
+    </div>
+
+    <a href="index.html">Home</a>
+    <a href="Copy of login.html">Login</a>
+    <a href="Copy of registration page.html">Register</a>
+    <a href="Copy of voter dashboard.html">Voter Dashboard</a>
+    <a href="Copy of face verification page.html">Face Verification</a>
+    <a href="Copy of vote page org.html" class="active">Vote</a>
+    <a href="Copy of result.html">Results</a>
+    <a href="Copy of admin.html">Admin</a>
+    </div>
+
+    <!-- Main Content: Two-Column Layout -->
+    <div class="main-content">
+        <!-- Camera Section -->
+        <div class="camera-section">
+            <h2>Live Verification</h2>
+            <div class="instructions">
+                Keep your face in view for continuous verification. Ensure good lighting.
+            </div>
+            <video id="cameraPreview" class="camera-preview" autoplay muted></video>
+            <div id="feedback" style="font-size: 14px; margin-top: 10px;"></div>
+        </div>
+
+        <!-- Candidates Section -->
+        <div class="candidates-section">
+            <h2>Select Your Candidate</h2>
+            <div class="candidate">
+                <img src="https://via.placeholder.com/60x60?text=Candidate1" alt="Candidate 1">
+                <div class="candidate-info">
+                    <h3>John Doe</h3>
+                    <p>Party: Democratic Alliance</p>
+                    <p>Experience: 10 years in politics</p>
+                </div>
+                <button class="vote-btn" onclick="voteFor('John Doe')">Vote</button>
+            </div>
+            <div class="candidate">
+                <img src="https://via.placeholder.com/60x60?text=Candidate2" alt="Candidate 2">
+                <div class="candidate-info">
+                    <h3>Jane Smith</h3>
+                    <p>Party: Progressive Union</p>
+                    <p>Experience: 8 years in public service</p>
+                </div>
+                <button class="vote-btn" onclick="voteFor('Jane Smith')">Vote</button>
+            </div>
+            <div class="candidate">
+                <img src="https://via.placeholder.com/60x60?text=Candidate3" alt="Candidate 3">
+                <div class="candidate-info">
+                    <h3>Bob Johnson</h3>
+                    <p>Party: Independent</p>
+                    <p>Experience: 5 years in community leadership</p>
+                </div>
+                <button class="vote-btn" onclick="voteFor('Bob Johnson')">Vote</button>
+            </div>
+            <!-- Add more candidates as needed -->
+
+            <div class="confirmation" id="confirmation">
+                ✅ Your vote for <span id="votedCandidate"></span> has been recorded securely.<br>
+                Thank you for participating in SecureVote.
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        Academic Project – SecureVote | © 2025
+    </footer>
+
+    <script>
+        // Camera variables
+        const video = document.getElementById('cameraPreview');
+        const feedback = document.getElementById('feedback');
+        let stream;
+
+        // Start camera for live preview
+        navigator.mediaDevices.getUserMedia({ video: true })
+            .then(function(mediaStream) {
+                stream = mediaStream;
+                video.srcObject = mediaStream;
+                feedback.textContent = 'Camera active for verification.';
+                feedback.style.color = '#00aa00'; // Green
+            })
+            .catch(function(err) {
+                console.log('Camera access denied: ' + err);
+                feedback.textContent = 'Camera access required for voting.';
+                feedback.style.color = '#ff0000'; // Red
+            });
+
+        // Vote function
+        function voteFor(candidateName) {
+            // Disable all vote buttons
+            const buttons = document.querySelectorAll('.vote-btn');
+            buttons.forEach(btn => btn.disabled = true);
+
+            // Show confirmation
+            document.getElementById('votedCandidate').textContent = candidateName;
+            document.getElementById('confirmation').style.display = 'block';
+            
+            // localStorage.setItem('votedCandidate', candidateName);
+            // window.location.href = 'voted.html?candidate=' + encodeURIComponent(candidateName);
+
+            // Simulate sending vote (in real app, send to server with face verification)
+            alert(`Vote cast for ${candidateName}. Your identity has been verified.`);
+            setTimeout(()=>{
+                window.location.href = 'Copy of you have voted.html?candidate=' + encodeURIComponent(candidateName);
+            }, 500);
+
+            // Stop camera after voting
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+            }
+        }
+    </script>
+</body>
+</html>

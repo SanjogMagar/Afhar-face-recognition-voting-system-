@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin – MLA Approvals</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Poppins',sans-serif;background:linear-gradient(135deg,#eef2ff,#e0e7ff);color:#1e293b;min-height:100vh;display:flex;flex-direction:column}
+    .wrap{max-width:1100px;margin:40px auto;background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,0.12);padding:24px}
+    .title{font-size:28px;font-weight:800;margin-bottom:12px}
+    table{width:100%;border-collapse:collapse;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden}
+    th,td{padding:12px;border-bottom:1px solid #e2e8f0;text-align:left}
+    th{background:#f1f5f9;font-weight:700}
+    img{width:64px;height:64px;border-radius:10px;object-fit:cover;border:1px solid #e2e8f0}
+    .badge{padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700;color:#fff;background:#64748b;display:inline-block}
+    .badge.ok{background:#22c55e}
+    .actions{display:flex;gap:8px}
+    .btn{padding:8px 12px;border:none;border-radius:999px;font-weight:700;color:#fff;background:#22c55e;cursor:pointer}
+    .btn.reject{background:#ef4444}
+    .footer-section{background:#000;color:#fff;padding:40px 0;margin-top:auto}
+    .footer-container{max-width:1200px;margin:0 auto;padding:0 20px}
+</style>
+  <script>
+    async function setApproval(id, approve) {
+      const fd = new FormData();
+      fd.append('id', id);
+      fd.append('approve', approve ? 'true' : 'false');
+      const res = await fetch('/api/admin/mlas/approve', { method:'POST', body: fd });
+      const data = await res.json();
+      if (data.status === 'success') {
+        location.reload();
+      } else {
+        alert(data.message || 'Update failed');
+      }
+    }
+  </script>
+  </head>
+<body>
+<div class="wrap">
+  <div class="title">MLA Applications</div>
+  <table>
+    <tr>
+      <th>Photo</th>
+      <th>Name</th>
+      <th>Party</th>
+      <th>City/District</th>
+      <th>Edu%</th>
+      <th>Criminal</th>
+      <th>Letter</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+    {% for m in mlas %}
+    <tr>
+      <td>{% if m.get('image_path') %}<img src="/{{ m.get('image_path') }}">{% endif %}</td>
+      <td><strong>{{ m.get('name') }}</strong><div style="color:#64748b">Aadhaar ****{{ m.get('aadhaar_last4') }}</div></td>
+      <td>{{ m.get('party') }}</td>
+      <td>{{ m.get('city') }}, {{ m.get('district') }}</td>
+      <td>{{ m.get('marks12') }}</td>
+      <td><span class="badge {{ 'ok' if m.get('criminal_clean') else '' }}">{{ 'Clean' if m.get('criminal_clean') else 'Has record' }}</span></td>
+      <td>{% if m.get('approval_letter_path') %}<a href="/{{ m.get('approval_letter_path') }}" style="color:#667eea">View</a>{% else %}-{% endif %}</td>
+      <td><span class="badge {{ 'ok' if m.get('approved') else '' }}">{{ 'Approved' if m.get('approved') else 'Pending' }}</span></td>
+      <td class="actions">
+        <button class="btn" onclick="setApproval('{{ m.get('_id') }}', true)">Approve</button>
+        <button class="btn reject" onclick="setApproval('{{ m.get('_id') }}', false)">Reject</button>
+      </td>
+    </tr>
+    {% endfor %}
+    {% if mlas|length == 0 %}
+    <tr><td colspan="9">No applications</td></tr>
+    {% endif %}
+  </table>
+</div>
+<style>
+  .footer-grid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px;margin-bottom:40px}
+  .footer-col{flex:1;min-width:150px}
+  .footer-brand h2{font-size:24px;font-weight:700;margin-bottom:10px;letter-spacing:1px;color:#fff}
+  .footer-brand p{color:#94a3b8;font-size:14px;line-height:1.6}
+  .footer-title{font-size:14px;font-weight:600;margin-bottom:20px;color:#fff;text-transform:uppercase;letter-spacing:1px}
+  .footer-links{list-style:none;padding:0;margin:0}
+  .footer-links li{margin-bottom:10px}
+  .footer-links a{color:#94a3b8;text-decoration:none;font-size:14px;transition:color .3s}
+  .footer-links a:hover{color:#fff}
+  .footer-divider{border-top:1px solid #333;margin-bottom:30px}
+  .footer-bottom{text-align:center}
+  .social-icons{margin-bottom:20px;display:flex;justify-content:center;gap:15px}
+  .social-icon{color:#fff;font-size:16px;text-decoration:none;border:1px solid #333;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:50%;transition:all .3s}
+  .social-icon:hover{background:#fff;color:#000}
+  .copyright{color:#64748b;font-size:13px}
+</style>
+<footer class="footer-section">
+  <div class="footer-container">
+    <div class="footer-grid">
+      <div class="footer-col" style="flex: 1.5; min-width: 250px;">
+        <div class="footer-brand">
+          <h2>SECUREVOTE</h2>
+          <p>Empowering democracy with secure, transparent, and accessible online voting solutions. Your vote, your voice, securely counted.</p>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-title">Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/about">About Us</a></li>
+          <li><a href="/dashboard">Dashboard</a></li>
+          <li><a href="/vote">Vote Now</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-title">Support</h3>
+        <ul class="footer-links">
+          <li><a href="/faq">FAQ</a></li>
+          <li><a href="/contact">Contact Us</a></li>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-title">Results</h3>
+        <ul class="footer-links">
+          <li><a href="/results">Live Results</a></li>
+          <li><a href="/party_results">Party Breakdown</a></li>
+          <li><a href="/admin">Admin Login</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+      <div class="social-icons">
+        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+      </div>
+      <p class="copyright">&copy; 2024 SecureVotePlus. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

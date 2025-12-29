@@ -1,46 +1,53 @@
-# Creating database
-# It captures images and stores them in datasets
-# folder under the folder name of sub_data
-import cv2, sys, numpy, os
+import cv2
+import os
 
-haar_file = '"C:/Users/PRASHANT/Desktop/project/haarcascade_frontalface_default.xml"'
+# Ask user name
+sub_data = input("Enter your name (folder for images): ").strip()
 
-# All the faces data will be
-# present this folder
-datasets = ('C:/Users/PRASHANT/Desktop/project/datasets')
+# OpenCV built-in Haar cascade path
+haar_file = cv2.data.haarcascades + "haarcascade_frontalface_default.xml"
 
-# These are sub data sets of folder,
-# for my faces I've used my name you can
-# change the label here
-sub_data = 'prashant2'
+# Load Haar cascade
+face_cascade = cv2.CascadeClassifier(haar_file)
+if face_cascade.empty():
+    print("Failed to load Haar cascade")
+    exit()
 
+# Dataset folder
+datasets = r"C:\Users\selu\Desktop\Fake-Voter-Detection-System-Using-Digital-Image-Processing\datasets"
 path = os.path.join(datasets, sub_data)
-if not os.path.isdir(path):
-    os.mkdir(path)
+os.makedirs(path, exist_ok=True)
 
-# defining the size of images
+# Image size
 (width, height) = (130, 100)
 
-# '0' is used for my webcam,
-# if you've any other camera
-# attached use '1' like this
-face_cascade = cv2.CascadeClassifier("C:/Users/PRASHANT/Desktop/project/haarcascade_frontalface_default.xml")
+# Start webcam
 webcam = cv2.VideoCapture(0)
 
-# The program loops until it has 30 images of the face.
+print("Camera started. Press ESC to exit.")
+
 count = 1
-while count < 30:
-    (_, im) = webcam.read()
-    gray = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY)
+while count <= 30:
+    ret, frame = webcam.read()
+    if not ret:
+        print("Failed to grab frame")
+        break
+
+    gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
     faces = face_cascade.detectMultiScale(gray, 1.3, 4)
+
     for (x, y, w, h) in faces:
-        cv2.rectangle(im, (x, y), (x + w, y + h), (255, 0, 0), 2)
+        cv2.rectangle(frame, (x, y), (x + w, y + h), (0, 255, 0), 2)
         face = gray[y:y + h, x:x + w]
         face_resize = cv2.resize(face, (width, height))
-        cv2.imwrite('% s/% s.png' % (path, count), face_resize)
-    count += 1
+        cv2.imwrite(f"{path}/{count}.png", face_resize)
+        count += 1
 
-    cv2.imshow('OpenCV', im)
-    key = cv2.waitKey(10)
-    if key == 27:
+    cv2.imshow("Face Capture", frame)
+
+    if cv2.waitKey(10) == 27:
         break
+
+webcam.release()
+cv2.destroyAllWindows()
+print(f"Captured {count-1} images in {path}")

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reset Password - SecureVotePlus</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --brand1:#667eea; --brand2:#764ba2; --brand3:#a855f7; --text:#0f172a; --muted:#334155; }
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+            color: #1e293b;
+            min-height: 100vh; 
+            padding: 24px; 
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+        .sidebar { position: fixed; left: 0; top: 0; height: 100vh; width: 220px; padding: 20px 16px; background: linear-gradient(200deg, rgba(11,59,102,0.85), rgba(8,47,84,0.9)); color: #fff; backdrop-filter: blur(12px); border-right: 1px solid rgba(255,255,255,0.18); box-shadow: 8px 0 24px rgba(0,0,0,0.15); display: flex; flex-direction: column; gap: 12px; }
+        .logo { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+        .logo .brand { font-weight: 800; font-size: 20px; color: #ffd166; letter-spacing: .5px; }
+        .side-links { display: flex; flex-direction: column; gap: 10px; }
+        .side-links a { color: #e6f0ff; text-decoration: none; padding: 10px 12px; border-radius: 8px; transition: background .2s, transform .12s ease-in-out; }
+        .side-links a:hover { background: #0c4778; transform: translateX(2px); }
+        .container { max-width: 900px; margin: 0 auto; margin-left: 240px; }
+        .card { background: rgba(255,255,255,0.88); border-radius: 20px; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.5); box-shadow: 0 16px 40px rgba(0,0,0,0.18); padding: 24px; margin-bottom: 24px; }
+        .title { font-size: 2em; background: linear-gradient(135deg, var(--brand1) 0%, var(--brand2) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; text-shadow: 0 2px 12px rgba(102,126,234,0.25); }
+        label { font-weight: 700; color: var(--muted); display: block; margin-bottom: 6px; }
+        input { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1.5px solid #e2e8f0; outline: none; background: #fff; }
+        input:focus { border-color: #667eea; box-shadow: 0 0 0 4px rgba(102,126,234,0.2); }
+        .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+        .btn { padding: 12px 18px; border-radius: 999px; border: none; font-weight: 700; cursor: pointer; transition: transform .12s ease-in-out, box-shadow .2s ease; box-shadow: 0 8px 18px rgba(0,0,0,0.12); }
+        .btn-primary { background: linear-gradient(135deg, #22c55e, #16a34a); color: #fff; }
+        .btn:hover { transform: translateY(-1px) scale(1.01); box-shadow: 0 12px 26px rgba(0,0,0,0.18); }
+        .status { display: none; margin-top: 16px; padding: 12px 14px; border-radius: 12px; font-weight: 700; }
+        .status-success { background: #dcfce7; color: #166534; border: 2px solid #16a34a; }
+        .status-error { background: #fee2e2; color: #991b1b; border: 2px solid #ef4444; }
+        .footer { margin-top: 20px; text-align: center; background: rgba(255,255,255,0.85); border-radius: 18px; padding: 14px; backdrop-filter: blur(8px); box-shadow: 0 10px 28px rgba(0,0,0,0.14); color: var(--muted); font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo"><div class="brand">SecureVote</div></div>
+        <div class="side-links">
+            <a href="/">Home</a>
+            {% if not session.get('user_email') %}
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+            {% endif %}
+            <a href="/dashboard">Voter Dashboard</a>
+            <a href="/face">Face Verification</a>
+            <a href="/vote">Vote</a>
+            <a href="/results">Results</a>
+            <a href="/party_results">Party Results</a>
+            <a href="/about">About Us</a>
+            <a href="/faq">FAQ</a>
+            <a href="/contact">Contact Us</a>
+            <a href="/admin">Admin</a>
+        </div>
+    </div>
+    <div class="container">
+        <div class="card">
+            <div class="title">Reset Password</div>
+            {% if invalid %}
+                <div class="status status-error" style="display:block;">Invalid or expired reset link</div>
+            {% else %}
+            <form id="resetForm">
+                <input type="hidden" name="token" value="{{ token }}">
+                <div class="actions" style="margin-top:0;">
+                    <div style="flex:1;">
+                        <label>New Password</label>
+                        <input type="password" name="password" id="password" placeholder="Create new password" required>
+                    </div>
+                    <div style="flex:1;">
+                        <label>Confirm Password</label>
+                        <input type="password" id="confirm" placeholder="Confirm new password" required>
+                    </div>
+                </div>
+                <div class="actions">
+                    <button type="button" id="resetBtn" class="btn btn-primary">Reset Password</button>
+                </div>
+                <div class="status" id="msg"></div>
+            </form>
+            {% endif %}
+        </div>
+
+    </div>
+    <script>
+        const btn = document.getElementById('resetBtn');
+        if (btn) {
+            btn.addEventListener('click', async () => {
+                const p = document.getElementById('password').value;
+                const c = document.getElementById('confirm').value;
+                if (!p || p.length < 6) {
+                    const m = document.getElementById('msg');
+                    m.innerText = 'Password must be at least 6 characters';
+                    m.className = 'status status-error';
+                    m.style.display = 'block';
+                    return;
+                }
+                if (p !== c) {
+                    const m = document.getElementById('msg');
+                    m.innerText = 'Passwords do not match';
+                    m.className = 'status status-error';
+                    m.style.display = 'block';
+                    return;
+                }
+                const form = document.getElementById('resetForm');
+                const data = new FormData(form);
+                try {
+                    const res = await fetch('/api/reset', { method: 'POST', body: data });
+                    const json = await res.json();
+                    const m = document.getElementById('msg');
+                    m.innerText = json.message;
+                    m.className = 'status ' + (json.status === 'success' ? 'status-success' : 'status-error');
+                    m.style.display = 'block';
+                    if (json.status === 'success') {
+                        setTimeout(() => { window.location.href = '/login'; }, 1500);
+                    }
+                } catch (e) {
+                    const m = document.getElementById('msg');
+                    m.innerText = 'Network error';
+                    m.className = 'status status-error';
+                    m.style.display = 'block';
+                }
+            });
+        }
+    </script>
+  <!-- Unified Black Footer -->
+  <style>
+    /* Footer CSS */
+    .footer-section {
+      background-color: #000;
+      color: #fff;
+      padding: 60px 0 30px;
+      font-family: 'Poppins', sans-serif;
+      margin-top: auto; /* Pushes footer to bottom if body is flex */
+      width: calc(100% - 220px);
+      margin-left: 220px;
+    }
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      justify-content: space-between;
+      margin-bottom: 40px;
+    }
+    .footer-col {
+      flex: 1;
+      min-width: 200px;
+    }
+    .footer-brand h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+      color: #fff;
+    }
+    .footer-brand p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #ccc;
+      max-width: 300px;
+    }
+    .footer-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: #fff;
+      position: relative;
+      padding-bottom: 10px;
+    }
+    .footer-title::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 50px;
+      height: 2px;
+      background-color: #3b82f6; /* Accent color */
+    }
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+    .footer-links a {
+      color: #ccc;
+      text-decoration: none;
+      transition: color 0.3s ease, padding-left 0.3s ease;
+      display: inline-block;
+    }
+    .footer-links a:hover {
+      color: #fff;
+      padding-left: 5px;
+    }
+    .footer-divider {
+      height: 1px;
+      background-color: #333;
+      margin-bottom: 30px;
+    }
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .social-icons {
+      display: flex;
+      gap: 15px;
+    }
+    .social-icon {
+      width: 40px;
+      height: 40px;
+      background-color: #222;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-decoration: none;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+    .social-icon:hover {
+      background-color: #3b82f6;
+      transform: translateY(-3px);
+    }
+    .copyright {
+      font-size: 14px;
+      color: #888;
+    }
+    @media (max-width: 768px) {
+      .footer-section {
+        width: 100%;
+        margin-left: 0;
+      }
+      .footer-grid {
+        flex-direction: column;
+        gap: 30px;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+
+  <footer class="footer-section">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <!-- Brand Column -->
+        <div class="footer-col" style="flex: 1.5; min-width: 250px;">
+          <div class="footer-brand">
+            <h2>SECUREVOTE</h2>
+            <p>Empowering democracy with secure, transparent, and accessible online voting solutions. Your vote, your voice, securely counted.</p>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-col">
+          <h3 class="footer-title">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/about">About Us</a></li>
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/vote">Vote Now</a></li>
+          </ul>
+        </div>
+
+        <!-- Support -->
+        <div class="footer-col">
+          <h3 class="footer-title">Support</h3>
+          <ul class="footer-links">
+            <li><a href="/faq">FAQ</a></li>
+            <li><a href="/contact">Contact Us</a></li>
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+
+        <!-- Results -->
+        <div class="footer-col">
+          <h3 class="footer-title">Results</h3>
+          <ul class="footer-links">
+            <li><a href="/results">Live Results</a></li>
+            <li><a href="/party_results">Party Breakdown</a></li>
+            <li><a href="/admin">Admin Login</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-divider"></div>
+
+      <div class="footer-bottom">
+        <div class="social-icons">
+          <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+        </div>
+        <p class="copyright">&copy; 2024 SecureVotePlus. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

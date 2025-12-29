@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureVote - Official Government Portal</title>
+    <style>
+        /* Off-white background */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9; /* Off-white */
+            color: #333;
+            display: flex;
+            height: 100vh;
+        }
+        /* Sidebar navigation */
+        .sidebar {
+            width: 200px;
+            background:linear-gradient(180deg,#004080,#003366);
+            color: white;
+            padding: 20px;
+            box-sizing: border-box;
+            position: fixed;
+            height: 100%;
+            overflow-y: auto;
+        }
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        .sidebar a:hover {
+            background-color: #ff6600; /* Orange */
+        }
+        /* Main content: two-column layout */
+        .main-content {
+            margin-left: 200px;
+            display: flex;
+            flex: 1;
+        }
+        .welcome-section {
+            flex: 1;
+            padding: 40px;
+            text-align: center;
+            background-color: #e6f7ff; /* Light blue tint */
+        }
+        .welcome-section h1{
+            font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+            color: black;
+        }
+        .welcome-section p{
+            font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: darkslategray;
+        }
+        .login-section {
+            flex: 1;
+            padding: 40px;
+            background-color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #004080; /* Blue */
+        }
+        .logo svg {
+            height: 60px;
+            margin-right: 10px;
+        }
+        .sidebar .logo{
+            text-align:center;
+            margin-bottom:25px;
+        }
+        .sidebar svg{
+            display:block;
+            margin:0 auto;
+        }
+
+        .active{
+            background-color: #ff6600;
+        }
+        .logo-text{
+            margin-top:8px;
+            font-weight:bold;
+            color:#ffcc00;
+            font-size:16px;
+        }
+
+        .introduction {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        /* Login form */
+        .login-form {
+            width: 100%;
+            max-width: 300px;
+        }
+        .login-form input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        .login-form button {
+            width: 100%;
+            padding: 10px;
+            background-color: #ff0000; /* Red */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 10px;
+            transition: background-color 0.3s;
+        }
+        .login-form button:hover {
+            background-color: #cc0000; /* Darker red */
+        }
+        .login-form .forgot-links {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .login-form .forgot-links a {
+            color: #004080; /* Blue */
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .login-form .forgot-links a:hover {
+            color: #ff6600; /* Orange */
+        }
+        .register-link {
+            text-align: center;
+            margin-top: 10px;
+        }
+        .register-link a {
+            color: #00aa00; /* Green */
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .register-link a:hover {
+            color: #ffcc00; /* Yellow */
+        }
+        footer {
+            position: fixed;
+            bottom: 0;
+            left: 200px;
+            right: 0;
+            background-color: #004080;
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+    <div class="logo">
+        <svg viewBox="0 0 60 60">
+            <circle cx="30" cy="30" r="25" fill="#004080" stroke="#ff6600" stroke-width="3"/>
+            <polygon points="30,10 50,30 30,50 10,30" fill="#ff0000"/>
+            <circle cx="30" cy="30" r="10" fill="#ffcc00"/>
+            <rect x="25" y="25" width="10" height="10" fill="#00aa00"/>
+        </svg>
+        <div class="logo-text">SecureVote</div>
+    </div>
+
+    <a href="index.html">Home</a>
+    <a href="Copy of login.html" class="active">Login</a>
+    <a href="Copy of registration page.html">Register</a>
+    <a href="Copy of voter dashboard.html">Voter Dashboard</a>
+    <a href="Copy of face verification page.html">Face Verification</a>
+    <a href="Copy of vote page org.html">Vote</a>
+    <a href="Copy of result.html">Results</a>
+    <a href="Copy of admin.html">Admin</a>
+</div>
+
+    <!-- Main Content: Two-Column Layout -->
+    <div class="main-content">
+        <!-- Welcome Section -->
+        <div class="welcome-section">
+            <h1>Welcome to SecureVote</h1>
+            <p>Your trusted platform for secure online voting and community engagement.</p><br><br>
+            <img src="Copy of Login page image.png" height="400">
+        </div>
+
+        <!-- Login/Register Section -->
+        <div class="login-section">
+            <h2 style="font-size: 40px; color: rgb(8, 1, 0);">Login</h2>
+            <form class="login-form">
+                <input type="text" placeholder="Username" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit">Sign In</button>
+                <div class="forgot-links">
+                    <a href="#forgot-password">Forgot Password?</a>
+                    <a href="#forgot-username">Forgot Username?</a>
+                </div>
+            </form>
+            <div class="register-link">
+                <p>Not registered? <a href="Copy of registration page.html">Register here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        Academic Project – SecureVote | © 2025
+    </footer>
+</body>
+</html>
